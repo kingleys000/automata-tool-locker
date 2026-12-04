@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Caja de herramientas · Modelo imprimible 3D</title>
+  <link rel="stylesheet" href="visor.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}</script>
+  <script type="module" src="visor.js?v=2"></script>
+</head>
+<body>
+  <header>
+    <div><p class="eyebrow">LABORATORIO DE HERRAMIENTAS</p><h1>La caja, pieza por pieza.</h1></div>
+    <span class="badge">Prototipo 0.1 · ajuste pendiente</span>
+  </header>
+  <main>
+    <section class="viewport" aria-label="Modelo tridimensional interactivo">
+      <div id="scene" tabindex="0" aria-label="Vista 3D. Arrastra para girar; rueda para acercar; botón derecho para desplazar."></div>
+      <div class="view-top"><span id="view-name">Conjunto montado</span><button id="reset" type="button">Centrar vista</button></div>
+      <div id="loading" role="status">Cargando modelo 3D…</div>
+      <div class="view-bottom"><span>Arrastra para girar · rueda para acercar · botón derecho para desplazar</span><span id="dimensions"></span></div>
+    </section>
+    <aside>
+      <label for="part">Qué quieres ver</label>
+      <select id="part">
+        <option value="assembly">Conjunto montado</option>
+        <option value="01_cuerpo">Cuerpo de la caja</option>
+        <option value="02_puerta">Puerta abatible</option>
+        <option value="03_techo">Techo desmontable</option>
+        <option value="04_cuna_celular">Cuna del Samsung A25</option>
+        <option value="05_separador_cuna_x2">Separador de la cuna · imprimir 2</option>
+        <option value="06_soporte_servo_PROVISIONAL">Soporte del servo · provisional</option>
+        <option value="07_placa_fin_carrera">Placa para sensor de puerta</option>
+        <option value="08_martillo">Martillo</option>
+        <option value="09_destornillador">Destornillador</option>
+        <option value="10_alicate">Alicate</option>
+      </select>
+      <div id="assembly-controls">
+        <label for="door">Abrir puerta <output id="door-value">65°</output></label>
+        <input id="door" type="range" min="0" max="90" value="65">
+        <label for="explode">Separar piezas <output id="explode-value">0 %</output></label>
+        <input id="explode" type="range" min="0" max="100" value="0">
+        <label class="check"><input id="phone" type="checkbox" checked> Mostrar celular</label>
+        <label class="check"><input id="roof" type="checkbox" checked> Mostrar techo</label>
+      </div>
+      <p id="part-note" class="note">Cuerpo principal de 180 × 140 × 160 mm. La cuna y las bisagras sobresalen. Celular y servo son volúmenes de referencia.</p>
+      <a id="download" class="button primary" href="../ensamblaje_preliminar.glb" download>Descargar conjunto 3D</a>
+      <a class="button" href="../caja_v1_PRELIMINAR.zip" download>Descargar paquete de impresión</a>
+      <details>
+        <summary>Conexiones propuestas</summary>
+        <p>A25 → video al computador → USB al Arduino → servo y LED.</p>
+        <table><tbody>
+          <tr><th>Servo · señal</th><td>D9</td></tr>
+          <tr><th>LED rojo</th><td>D5 + 330 Ω</td></tr>
+          <tr><th>LED verde</th><td>D6 + 330 Ω</td></tr>
+          <tr><th>Puerta cerrada</th><td>D2</td></tr>
+          <tr><th>Puerta abierta</th><td>D3</td></tr>
+        </tbody></table>
+        <p>Base: Uno o Nano clásico de 5 V. Servo con fuente externa compatible y GND común. Cada LED lleva su resistencia y cátodo a GND. Interruptores entre entrada y GND, con INPUT_PULLUP.</p>
+      </details>
+      <details>
+        <summary>Qué falta confirmar</summary>
+        <p>Medidas del A25 con funda, servo y brazo concretos, montaje de sensores, enfoque y prueba de encajes. El firmware Arduino y la comunicación con el programa todavía no están implementados.</p>
+        <a href="../README.md" target="_blank" rel="noopener">Abrir instrucciones completas</a>
+      </details>
+      <p class="footnote">Este visor usa las geometrías de los STL y del ensamblaje. La animación ayuda a inspeccionar el diseño; no demuestra el funcionamiento del mecanismo real.</p>
+    </aside>
+  </main>
+</body>
+</html>

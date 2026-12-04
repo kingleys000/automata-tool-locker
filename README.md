@@ -1,5 +1,7 @@
 # Laboratorio de herramientas con autómatas
 
+**Alcance vigente (16/11/2026):** el resultado principal es evaluar el reconocimiento con herramientas físicas y cámara real, mostrando la caja y la puerta simuladas en el dashboard. La impresión 3D, Arduino y la maqueta física quedan como versión futura opcional. [Resultado esperado y criterios de cierre](docs/ALCANCE_ACTUAL.md).
+
 Documentación académica: [avances 3, 4 y 5 y material de sustentación](docs/avances/README.md).
 
 Prototipo académico local: **un martillo, dos autómatas, puerta y sensores simulados, cámara real**. El computador controla las operaciones y la tablet observa los diagramas. El reconocimiento necesita imágenes de tus herramientas y un modelo entrenado; no se incluye un modelo ficticio ni se autorizan préstamos sin evidencia visual.
@@ -45,6 +47,7 @@ En Linux o Fedora:
 También puedes ejecutar `iniciar.ps1` (Windows) o `iniciar.sh` (Linux). Mantén la terminal abierta; `Ctrl+C` detiene el servidor.
 
 - Control del computador: **http://127.0.0.1:8000/control**
+- Página de presentación: **http://127.0.0.1:8000/**, con video de fondo, acceso al dashboard y explicación del alcance. El video se reproduce en silencio y en bucle, se puede pausar y respeta la preferencia de movimiento reducido. La portada no activa la cámara ni envía órdenes.
 - Tablet: **http://IP_DEL_COMPUTADOR:8000/monitor**, usando la misma red.
 - Las direcciones candidatas para la tablet aparecen al final del control. Elige la IPv4 de la conexión Wi-Fi o Ethernet que comparten, no una VPN.
 - Si Windows solicita acceso de red, habilítalo únicamente para tu red privada. No hace falta publicar en internet ni abrir puertos en el router.
@@ -131,4 +134,4 @@ Un reinicio durante una operación produce una incidencia y borra la evidencia v
 
 El modelo comprueba apariencia, no identidad de una unidad ni daños. El sensor simulado y la ilustración de la caja no son reconocimiento. Se exige evidencia nueva después del cierre simulado, pero esta versión no prueba custodia física ni resistencia al engaño. La fuente virtual de video también debe transmitir en vivo: una imagen congelada repetida por un controlador externo puede no distinguirse de una escena estática. Al añadir la caja física se deberán validar nuevamente cámara, iluminación y sensores.
 
-No hay Arduino ni puerta física implementados en esta etapa. El siguiente hito es validar el reconocimiento con las herramientas reales y ejecutar los diez ciclos del guion antes de construir el mecanismo.
+No hay Arduino ni puerta física implementados en esta etapa. El siguiente hito es evaluar el reconocimiento con herramientas físicas disponibles y demostrar su integración con la caja virtual. La construcción del mecanismo queda como una versión futura opcional.

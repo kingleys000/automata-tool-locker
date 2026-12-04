@@ -14,6 +14,37 @@ def headers(app):
     return {"X-Control-Token": app.extensions["control_token"], "Origin": "http://localhost"}
 
 
+@pytest.mark.parametrize("address,host,control_available", [
+    ("127.0.0.1", "localhost", True),
+    ("192.168.1.20", "192.168.1.10", False),
+    ("127.0.0.1", "evil.example", False),
+])
+def test_landing_explains_scope_without_starting_camera_or_exposing_token(app, address, host, control_available):
+    engine = app.extensions["engine"]
+    before = engine.snapshot()["revision"]
+    response = app.test_client().get("/", headers={"Host": host}, environ_overrides={"REMOTE_ADDR": address})
+    html = response.get_data(as_text=True)
+    assert response.status_code == 200
+    assert "AUTOMATA" in html and "TOOL LOCKER" in html and "PRÓXIMAS VERSIONES" in html
+    assert ('href="/control"' in html) is control_available
+    assert app.extensions["control_token"] not in html
+    assert 'name="control-token"' not in html and 'data-action=' not in html
+    assert engine.snapshot()["revision"] == before
+    assert not app.extensions["camera"].info()["running"]
+
+
+def test_landing_uses_updated_template_without_restarting_server(app):
+    from jinja2 import DictLoader
+
+    templates = {"landing.html": "Proceso anterior"}
+    app.jinja_loader = DictLoader(templates)
+    client = app.test_client()
+    assert client.get("/").get_data(as_text=True) == "Proceso anterior"
+
+    templates["landing.html"] = "Proceso con fotografías"
+    assert client.get("/").get_data(as_text=True) == "Proceso con fotografías"
+
+
 @pytest.mark.parametrize("address", ["192.168.1.20", "10.0.0.10", "::ffff:192.168.1.4"])
 def test_tablet_read_only_even_with_token_and_forwarded_header(app, address):
     client = app.test_client()

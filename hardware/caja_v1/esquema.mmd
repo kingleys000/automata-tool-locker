@@ -1,0 +1,11 @@
+flowchart LR
+    A[Samsung A25 con funda] -->|Video por USB o Wi-Fi| PC[Computador: cámara y autómatas]
+    PC <-->|USB serial: órdenes y confirmaciones| MCU[Arduino Uno o Nano clásico de 5 V]
+    MCU -->|D9: señal| MOTOR[Microservo: abre y cierra]
+    MOTOR --> DOOR[Puerta con dos pivotes]
+    MCU -->|D5 y D6, cada LED con 330 ohmios| LED[LED rojo y verde]
+    CLOSE[Fin de carrera: cerrada] -->|D2| MCU
+    OPEN[Fin de carrera: abierta] -->|D3| MCU
+    PRESENCE[Sensor de presencia, por elegir] -.->|D4| MCU
+    PSU[Fuente regulada compatible con el servo] -->|Alimentación del motor| MOTOR
+    PSU ---|GND común| MCU

@@ -1,5 +1,7 @@
 # Estado para continuar el proyecto
 
+**Decisión vigente (16/11/2026):** el cierre del proyecto se centra en evaluar reconocimiento físico y demostrar la caja/puerta simuladas en el dashboard. La fabricación 3D y Arduino quedan como versión futura opcional. [Alcance actual](ALCANCE_ACTUAL.md). Los apartados fechados anteriores son antecedentes.
+
 Revisión del módulo original: 18 de octubre de 2026. Simulador añadido: 19 de octubre de 2026.
 
 ## Nuevo módulo solicitado: simulación completa

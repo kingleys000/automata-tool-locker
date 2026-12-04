@@ -1,0 +1,150 @@
+{% macro playback_icon() -%}
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+    <path class="pause-icon" d="M6 4h4v16H6zm8 0h4v16h-4z"/>
+    <path class="play-icon" d="M7 4v16l13-8z"/>
+  </svg>
+{%- endmacro -%}
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Un laboratorio de reconocimiento visual y autómatas. Evalúa herramientas físicas con una cámara y sigue el préstamo en una caja virtual.">
+  <meta name="theme-color" content="#0c1210">
+  <link rel="preload" as="image" href="{{ url_for('static', filename='media/tool-locker-poster.webp') }}">
+  <title>AUTOMATA TOOL LOCKER · Reconocimiento de herramientas</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='landing.css') }}">
+  <script src="{{ url_for('static', filename='landing.js') }}" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="site-header wrap">
+    <a class="github-profile" href="https://github.com/kingleys000" aria-label="Perfil de @kingleys000 en GitHub">
+      <img src="{{ url_for('static', filename='media/github-mark.svg') }}" width="18" height="18" alt="">
+      <span>@kingleys000</span>
+    </a>
+    <nav aria-label="Navegación principal">
+      <a href="#proceso">Cómo funciona</a>
+      <a href="#alcance">El proyecto</a>
+      <a class="nav-entry" href="{{ url_for('control') if control_available else url_for('monitor') }}">{{ 'Entrar al dashboard' if control_available else 'Ver el monitor' }} <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <section class="hero" aria-labelledby="hero-title">
+      <video class="hero-video" id="hero-video" autoplay muted loop playsinline preload="metadata" poster="{{ url_for('static', filename='media/tool-locker-poster.webp') }}" aria-hidden="true" tabindex="-1">
+        <source src="{{ url_for('static', filename='media/tool-locker-background.mp4') }}" type="video/mp4">
+      </video>
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="hero-content wrap">
+        <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span> Visión artificial y autómatas</p>
+        <h1 id="hero-title"><span class="title-first">AUTOMATA</span> <span class="title-main editorial-title">Tool <em class="editorial-accent">Locker</em></span></h1>
+        <p class="hero-description">Reconocimiento de herramientas reales.<br> Cada decisión, visible en una caja virtual.</p>
+        <div class="hero-actions">
+          <a class="hero-action" href="{{ url_for('control') if control_available else url_for('monitor') }}"><span>{{ 'Abrir dashboard' if control_available else 'Abrir monitor' }}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+          <a class="hero-action hero-action--secondary" href="#proceso"><span>Explorar el proyecto</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6"/></svg></a>
+        </div>
+      </div>
+      <div class="hero-bottom wrap">
+        <span class="hero-note">Laboratorio de teoría de la computación</span>
+        <a class="scroll-cue" href="#proceso" aria-label="Descubrir cómo funciona el proyecto"><span aria-hidden="true">↓</span> Ver el proceso</a>
+        <button class="video-toggle" id="video-toggle" type="button" aria-label="Pausar fondo" hidden>
+          {{ playback_icon() }}
+        </button>
+      </div>
+    </section>
+
+    <div class="project-strip wrap"><span>Una escena controlada, paso a paso</span><div><span>Reconocimiento visual</span><i aria-hidden="true">/</i><span>Estados y transiciones</span><i aria-hidden="true">/</i><span>Registro de eventos</span></div></div>
+
+    <section class="process-section wrap" id="proceso" aria-labelledby="process-title">
+      <div class="section-intro">
+        <p class="editorial-accent editorial-section-label">El proceso</p>
+        <h2 id="process-title">Una imagen es el comienzo.<br>Las <em class="editorial-accent">reglas</em> deciden el siguiente paso.</h2>
+        <p>La cámara aporta observaciones. Los autómatas coordinan la operación. El dashboard permite seguirla.</p>
+      </div>
+      <div class="process-carousel" role="region" aria-roledescription="carrusel" aria-label="Los tres pasos del proceso">
+      <div class="steps">
+        <article class="step" data-position="active" role="group" aria-roledescription="diapositiva" aria-label="Paso 1 de 3">
+          <a class="step-media" href="{{ url_for('static', filename='media/process-01.webp') }}" aria-label="Ampliar imagen: Prepara la escena" aria-haspopup="dialog">
+            <img class="step-image" src="{{ url_for('static', filename='media/process-01.webp') }}" srcset="{{ url_for('static', filename='media/process-01-small.webp') }} 688w, {{ url_for('static', filename='media/process-01.webp') }} 1376w" sizes="(max-width: 520px) 78vw, (max-width: 780px) 70vw, (max-width: 1050px) 65vw, 740px" width="1376" height="768" loading="lazy" decoding="async" draggable="false" alt="Martillo dentro de una zona delimitada en verde, bajo un celular montado sobre un soporte.">
+          </a>
+          <div class="step-content">
+            <span class="step-number">01</span>
+            <h3>Prepara la escena</h3>
+            <p>Coloca la herramienta dentro de la zona observada por la cámara.</p>
+            <span class="step-caption">HERRAMIENTAS FÍSICAS</span>
+          </div>
+        </article>
+        <article class="step" data-position="next" role="group" aria-roledescription="diapositiva" aria-label="Paso 2 de 3">
+          <a class="step-media" href="{{ url_for('static', filename='media/process-02.webp') }}" aria-label="Ampliar imagen: Comprueba el reconocimiento" aria-haspopup="dialog">
+            <img class="step-image" src="{{ url_for('static', filename='media/process-02.webp') }}" srcset="{{ url_for('static', filename='media/process-02-small.webp') }} 688w, {{ url_for('static', filename='media/process-02.webp') }} 1376w" sizes="(max-width: 520px) 78vw, (max-width: 780px) 70vw, (max-width: 1050px) 65vw, 740px" width="1376" height="768" loading="lazy" decoding="async" draggable="false" alt="Pantalla de un celular con la identificación del martillo situado en la zona de observación.">
+          </a>
+          <div class="step-content">
+            <span class="step-number">02</span>
+            <h3>Comprueba el reconocimiento</h3>
+            <p>Observa qué herramienta identifica el modelo y verifica la evidencia.</p>
+            <span class="step-caption">RECONOCIMIENTO VISUAL</span>
+          </div>
+        </article>
+        <article class="step" data-position="prev" role="group" aria-roledescription="diapositiva" aria-label="Paso 3 de 3">
+          <a class="step-media" href="{{ url_for('static', filename='media/process-03.webp') }}" aria-label="Ampliar imagen: Sigue cada transición" aria-haspopup="dialog">
+            <img class="step-image" src="{{ url_for('static', filename='media/process-03.webp') }}" srcset="{{ url_for('static', filename='media/process-03-small.webp') }} 688w, {{ url_for('static', filename='media/process-03.webp') }} 1376w" sizes="(max-width: 520px) 78vw, (max-width: 780px) 70vw, (max-width: 1050px) 65vw, 740px" width="1376" height="768" loading="lazy" decoding="async" draggable="false" alt="Computador con un diagrama de estados junto al montaje de cámara y martillo.">
+          </a>
+          <div class="step-content">
+            <span class="step-number">03</span>
+            <h3>Sigue cada transición</h3>
+            <p>Consulta los estados y el historial de la operación en el dashboard.</p>
+            <span class="step-caption">SIMULACIÓN EN EL DASHBOARD</span>
+          </div>
+        </article>
+      </div>
+      <div class="process-controls">
+        <div class="process-selectors" aria-label="Elegir paso">
+          <button type="button" data-process-step="0" aria-pressed="true"><span>01</span> Preparar</button>
+          <button type="button" data-process-step="1" aria-pressed="false"><span>02</span> Reconocer</button>
+          <button type="button" data-process-step="2" aria-pressed="false"><span>03</span> Seguir</button>
+        </div>
+        <div class="process-transport">
+          <button class="process-play" type="button" aria-label="Pausar carrusel">{{ playback_icon() }}</button>
+          <span class="process-counter" aria-hidden="true">01 / 03</span>
+          <button class="process-previous" type="button" aria-label="Paso anterior">←</button>
+          <button class="process-next" type="button" aria-label="Paso siguiente">→</button>
+        </div>
+      </div>
+      <p class="process-status" role="status" aria-live="off">Paso 1 de 3: Prepara la escena</p>
+      </div>
+    </section>
+
+    <section class="scope-section wrap" id="alcance" aria-labelledby="scope-title">
+      <div class="section-intro"><p class="editorial-accent editorial-section-label">Alcance del proyecto</p><h2 id="scope-title">Lo físico y lo virtual,<br>en el mismo experimento.</h2><p>El resultado principal es evaluar el reconocimiento con herramientas reales. La caja virtual representa el proceso de préstamo.</p></div>
+      <div class="scope-grid">
+        <article class="scope-card"><div class="scope-heading"><span class="scope-symbol" aria-hidden="true">↗</span><span class="outline-tag">Entrada física</span></div><h3>Observamos objetos reales.</h3><p>Un celular o una cámara, un fondo uniforme y herramientas disponibles. Una escena sencilla para estudiar qué reconoce el modelo y dónde se equivoca.</p><div class="class-list" aria-label="Clases del reconocimiento"><span>Martillo</span><span>Destornillador</span><span>Alicate</span><span>Vacío</span><span>Otros</span></div></article>
+        <article class="scope-card"><div class="scope-heading"><span class="scope-symbol" aria-hidden="true">⌘</span><span class="outline-tag">Representación virtual</span></div><h3>Hacemos visibles las reglas.</h3><p>Una unidad de martillo como caso de préstamo. La puerta, la presencia y los indicadores se simulan; cada transición se puede observar y consultar.</p><div class="scope-path"><span>Disponible</span><i aria-hidden="true">→</i><span>Prestada</span><i aria-hidden="true">→</i><span>En revisión</span></div></article>
+      </div>
+      <aside class="future-note"><span class="future-mark" aria-hidden="true">+</span><div><h3>Una maqueta, como posibilidad futura.</h3><p>La caja impresa en 3D, Arduino, el servo y los sensores físicos quedan como una ampliación opcional.</p></div><span class="outline-tag">PRÓXIMAS VERSIONES</span></aside>
+    </section>
+
+    <section class="questions-section wrap" aria-labelledby="questions-title">
+      <div><p class="editorial-accent editorial-section-label">Antes de empezar</p><h2 id="questions-title">Un poco de contexto.</h2></div>
+      <div class="questions">
+        <details><summary>¿Qué necesito para usar el reconocimiento?<span aria-hidden="true">+</span></summary><p>Un computador, una cámara o celular conectado y un modelo entrenado con las herramientas que vas a evaluar. Desde el dashboard puedes preparar las capturas; la guía del proyecto explica el entrenamiento y la evaluación.</p></details>
+        <details><summary>¿Puedo explorar el dashboard sin un modelo?<span aria-hidden="true">+</span></summary><p>Sí. Puedes consultar la interfaz y, al conectar la cámara, guardar imágenes. Las operaciones que necesitan reconocimiento permanecen bloqueadas hasta disponer de un modelo y evidencia visual válida.</p></details>
+        <details><summary>¿La caja virtual abre una puerta física?<span aria-hidden="true">+</span></summary><p>En el dashboard, la puerta y sus señales son simuladas. El movimiento físico corresponde a una posible versión futura.</p></details>
+      </div>
+    </section>
+
+    <section class="start-section wrap" aria-labelledby="start-title"><div><p class="editorial-accent editorial-section-label">Explora el laboratorio</p><h2 id="start-title">Cada decisión tiene <em class="editorial-accent">una causa</em>.<br>Ahora puedes seguirla.</h2></div><a class="button primary" href="{{ url_for('control') if control_available else url_for('monitor') }}">{{ 'Entrar al dashboard' if control_available else 'Entrar al monitor' }} <span aria-hidden="true">↗</span></a></section>
+  </main>
+  <dialog class="image-viewer" id="image-viewer" aria-labelledby="image-viewer-title">
+    <div class="image-viewer-toolbar">
+      <h2 id="image-viewer-title"></h2>
+      <button class="image-viewer-zoom" type="button" aria-pressed="false">Ver detalle</button>
+      <button class="image-viewer-close" type="button" aria-label="Cerrar imagen ampliada" autofocus>×</button>
+    </div>
+    <div class="image-viewer-stage" tabindex="0" role="region" aria-label="Imagen ampliada; usa las flechas para desplazarte al ver el detalle">
+      <img class="image-viewer-image" width="1376" height="768" alt="">
+    </div>
+  </dialog>
+  <footer class="site-footer wrap"><a class="footer-brand" href="{{ url_for('landing') }}">AUTÓMATAS <span>/ LAB</span></a><p>Universidad de Pamplona · Ingeniería de Sistemas</p><span>Prototipo académico</span></footer>
+</body>
+</html>

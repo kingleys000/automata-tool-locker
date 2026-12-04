@@ -1,0 +1,13 @@
+{
+  "version": "0.1-preliminar",
+  "ancho_caja": 180,
+  "fondo_caja": 140,
+  "alto_caja": 160,
+  "pared": 3,
+  "cuna_ancho_interior": 92,
+  "cuna_largo_interior": 177,
+  "celular_con_funda_medido": false,
+  "servo_referencia": "SG90, pendiente de elegir y medir la unidad",
+  "puerta_apertura_visual": 65,
+  "unidades": "mm"
+}

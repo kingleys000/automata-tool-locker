@@ -32,6 +32,8 @@ def create_app(config=None, database=None, clock=None, start_worker=False, root=
     settings.update(config or {})
     flask_app = Flask(__name__, template_folder=str(ROOT / "templates"), static_folder=str(ROOT / "static"))
     flask_app.config["MAX_CONTENT_LENGTH"] = 16 * 1024
+    # El servidor local permanece abierto mientras se actualiza la interfaz.
+    flask_app.config["TEMPLATES_AUTO_RELOAD"] = True
     engine = Engine(database or root / "data" / "prestamos.sqlite", settings, **({"clock": clock} if clock else {}))
     camera = CameraManager(engine, root, settings)
     token = secrets.token_urlsafe(32)
@@ -66,6 +68,11 @@ def create_app(config=None, database=None, clock=None, start_worker=False, root=
         return response
 
     @flask_app.get("/")
+    def landing():
+        control_available = (is_loopback(request.remote_addr)
+                             and urlsplit(request.host_url).hostname in ("127.0.0.1", "localhost", "::1"))
+        return render_template("landing.html", control_available=control_available)
+
     @flask_app.get("/monitor")
     def monitor():
         return render_template("portal.html", mode="monitor", token="")

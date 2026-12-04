@@ -1,5 +1,7 @@
 # Avance 4 — VII. Análisis del problema
 
+**Alcance actualizado (16/11/2026):** se prioriza evaluar reconocimiento con herramientas físicas y cámara real, con caja/puerta simuladas en el dashboard. La fabricación y la electrónica quedan como versión futura opcional. Véase [alcance vigente](ALCANCE_ACTUAL.md).
+
 > **Documento de sustentación técnica y académica.**  
 > Este análisis delimita el contexto del problema, define los actores del sistema, formaliza los requerimientos funcionales y no funcionales verificables, y documenta los procesos operativos y casos de uso del **Sistema de préstamo de herramientas basado en autómatas finitos y verificación visual**.  
 > El contenido está basado en el código fuente del proyecto (`app/engine.py`, `app/automata.py`, `app/web.py`, `app/camera.py`), en las guías oficiales del curso ([guía Avance 4](https://avance4proyectoaula.netlify.app/)) y en los acuerdos de alcance consignados en [`BASE_PROYECTO.md`](avances/BASE_PROYECTO.md).

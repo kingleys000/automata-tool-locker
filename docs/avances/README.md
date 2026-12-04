@@ -1,5 +1,7 @@
 # Paquete de avances 3 4 y 5
 
+**Alcance vigente:** [reconocimiento físico y caja virtual](../ALCANCE_ACTUAL.md), definido el 16/11/2026. Las fuentes Markdown incorporan esta decisión; los PDF, PowerPoint y HTML ya exportados son versiones previas y deben cotejarse con ella antes de entregar.
+
 Este índice reúne el desarrollo académico y los soportes para revisar, explicar y completar el proyecto de préstamo de herramientas. Los archivos Markdown son la fuente de contenido. El montaje de entrega debe respetar las plantillas oficiales de Word y PowerPoint, especialmente las secciones VII y VIII; la plantilla Word no está disponible en este repositorio. Hay presentaciones previas en `docs/`, cuya correspondencia con la plantilla vigente debe confirmarse.
 
 ## Documentos principales

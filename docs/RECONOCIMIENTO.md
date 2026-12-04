@@ -6,7 +6,7 @@ En **Fedora/Linux** puedes usar directamente la webcam nativa por V4L (por ejemp
 
 En **Windows** puedes usar el celular como cámara con DroidCam, de forma opcional. Instala DroidCam desde su fuente oficial en Android y el cliente de Windows: <https://droidcam.app/windows/>. Sigue la conexión USB de <https://droidcam.app/help/>. El cable debe permitir datos; según el celular, necesitarás depuración USB y su controlador. Autoriza únicamente el computador que usarás. La preparación del teléfono (instalación, cable, depuración USB) se realiza por fuera de este repositorio.
 
-Fija la cámara de frente a una zona de fondo uniforme. Evita reflejos y sombras fuertes. Abre DroidCam si lo usas; en `/control` selecciona el índice de cámara y pulsa **Iniciar cámara**. Si se muestra otra cámara, deténla y cambia el índice. No se necesita una caja física todavía.
+Fija la cámara de frente a una zona de fondo uniforme. Evita reflejos y sombras fuertes. Abre DroidCam si lo usas; en `/control` selecciona el índice de cámara y pulsa **Iniciar cámara**. Si se muestra otra cámara, deténla y cambia el índice. Esta es la escena física de la entrega actual: no requiere impresión 3D, Arduino ni caja física. Usa herramientas disponibles o prestadas; registra cuáles utilizas. La maqueta queda como una versión futura opcional. Véase [alcance vigente](ALCANCE_ACTUAL.md).
 
 El rectángulo verde indica la región de interés. Se recorta esa región y se rellena hasta formar un cuadrado sin cortar la herramienta; ese mismo preprocesamiento se utiliza en las capturas y la inferencia. No muevas el celular después de capturar el dataset sin volver a validar.
 

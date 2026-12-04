@@ -1,10 +1,12 @@
 # Base común de los tres avances
 
+**Prioridad actualizada (16/11/2026):** el reconocimiento con objetos físicos es el resultado principal; el dashboard representa caja, puerta y sensores simulados. La maqueta impresa y la electrónica son una versión futura opcional. Véase [alcance vigente](../ALCANCE_ACTUAL.md).
+
 ## Título y propósito
 
 Sistema de préstamo de herramientas basado en autómatas finitos y verificación visual.
 
-El propósito es construir y estudiar un prototipo local que controle el ciclo de préstamo de una unidad de martillo, registre su responsable y exija las condiciones previstas antes de aceptar cada transición. El caso de aplicación es un laboratorio académico; la institución concreta y su procedimiento actual requieren confirmación del equipo.
+El propósito principal es evaluar el reconocimiento de herramientas físicas con cámara real y representar en el dashboard la caja y la puerta simuladas. El ciclo de préstamo de una unidad de martillo, su responsable y las condiciones de transición constituyen el caso de integración. El caso de aplicación es un laboratorio académico; la institución concreta y su procedimiento actual requieren confirmación del equipo.
 
 ## Pregunta del proyecto
 
@@ -12,14 +14,14 @@ El propósito es construir y estudiar un prototipo local que controle el ciclo d
 
 ## Objetivos
 
-**General.** Desarrollar un prototipo local de préstamo de una herramienta que aplique autómatas finitos para controlar operaciones, conservar registros y verificar retiros y devoluciones con evidencia visual.
+**General.** Desarrollar y evaluar un prototipo local de reconocimiento de herramientas físicas mediante cámara real, integrado con autómatas finitos, registro persistente y un dashboard que simule la caja y la puerta del proceso de préstamo de una herramienta.
 
 1. Modelar inventario y operación mediante estados, eventos y transiciones, y definir un reconocedor de trazas que permita explicar ciclos válidos e inválidos.
 2. Implementar el motor, el almacenamiento SQLite y las interfaces de control y monitor, preservando la unicidad de préstamos activos y el rechazo de acciones inválidas.
 3. Preparar un dataset propio de cinco clases, ajustar un clasificador y evaluar sus resultados con datos separados del entrenamiento.
 4. Validar la lógica mediante pruebas automatizadas y completar diez ciclos documentados con cámara real y hardware simulado.
 
-El simulador independiente constituye un recurso didáctico para explicar los objetivos 1 y 2. La caja física pertenece a una etapa posterior.
+El simulador independiente constituye un recurso didáctico para explicar los objetivos 1 y 2. La caja física se conserva como una versión futura opcional.
 
 ## Decisiones de alcance
 
@@ -30,7 +32,7 @@ El simulador independiente constituye un recurso didáctico para explicar los ob
 | Clasificación de cinco clases | Distinguir martillo, destornillador, alicate, vacío y otros en una región controlada | No afirmar identificación de ejemplares iguales ni detección automática de daños |
 | SQLite local | Persistir operaciones en un prototipo de un servidor | El simulador independiente mantiene datos de sesión en memoria |
 | Códigos de demostración | Facilitar pruebas de roles y reglas | No afirmar autenticación robusta de usuarios reales |
-| Puerta y presencia simuladas | Permitir validar lógica antes de construir mecanismo | La devolución registra verificación visual con hardware simulado |
+| Puerta y presencia simuladas | Evaluar el reconocimiento e integrar la lógica sin fabricar el mecanismo | La devolución registra verificación visual con hardware simulado |
 
 ## Estado de evidencia al 5 de noviembre de 2026
 

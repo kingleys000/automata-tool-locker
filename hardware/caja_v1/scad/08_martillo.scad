@@ -1,0 +1,2 @@
+// mm. Generado por generar.py. Ajuste fisico pendiente.
+translate([np.float64(21.0), np.float64(-1.0), np.float64(-0.0)]){difference(){union(){translate([0, 8, 0]){rotate([0, 0, 90.0]){union(){union(){translate([0, -7.0, 0]){cube([79.0, 14, 10]);}translate([0, 0, 0]){cylinder(r=7.0,h=10,$fn=48);}}translate([79.0, 0, 0]){cylinder(r=7.0,h=10,$fn=48);}}}}translate([-21, 82, 0]){cube([42, 18, 12]);}}linear_extrude(14)polygon([[16, 90], [21, 90], [21, 101], [8, 101]]);}}

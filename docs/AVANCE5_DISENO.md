@@ -1,5 +1,7 @@
 # Avance 5 — VIII. Diseño de la solución
 
+**Alcance actualizado (16/11/2026):** cámara y herramientas reales para evaluar el reconocimiento; caja, puerta y sensores simulados en el dashboard. La integración Arduino y la impresión 3D son una ampliación futura opcional. Véase [alcance vigente](ALCANCE_ACTUAL.md).
+
 > **Documento de sustentación técnica y de ingeniería.**  
 > Este documento expone el diseño integral del **Sistema de préstamo de herramientas basado en autómatas finitos y verificación visual**, organizado en los cuatro componentes fundamentales establecidos por la guía académica ([guía Avance 5](https://avance5proyectoaula.netlify.app/)): **A. Arquitectura del sistema**, **B. Diseño funcional**, **C. Diseño de datos** y **D. Diseño de interfaces**.  
 > El diseño responde a los requerimientos del [Avance 4](AVANCE4_ANALISIS.md), describe la implementación del repositorio (`app/`, `simulator/`, `templates/`) y sustenta las decisiones de ingeniería adoptadas.

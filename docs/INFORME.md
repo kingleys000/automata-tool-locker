@@ -1,8 +1,10 @@
 # Sistema de préstamo de herramientas con autómatas y visión artificial
 
+**Resultado principal de la entrega (16/11/2026):** evaluación del reconocimiento con objetos físicos y cámara real, acompañada por caja/puerta simuladas en el dashboard. La maqueta impresa y su electrónica son opcionales para una versión futura. [Definición y evidencias](ALCANCE_ACTUAL.md).
+
 ## Problema y objetivo
 
-En un laboratorio se necesita conocer quién retira una herramienta, impedir préstamos simultáneos y verificar devoluciones. El prototipo administra una unidad de martillo e identifica visualmente herramientas pequeñas en una escena controlada. La maqueta física se incorpora después de validar esta etapa.
+En un laboratorio se necesita conocer quién retira una herramienta, impedir préstamos simultáneos y verificar devoluciones. El prototipo administra una unidad de martillo e identifica visualmente herramientas pequeñas en una escena controlada. La maqueta física queda propuesta como una versión futura opcional.
 
 La cámara y el modelo generan observaciones, el controlador decide las transiciones y SQLite conserva los datos. El portal de la tablet representa el estado del servidor; no ejecuta un segundo autómata independiente.
 

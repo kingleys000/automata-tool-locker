@@ -1,5 +1,7 @@
 # Validación de la primera versión
 
+**Criterios vigentes de entrega (16/11/2026):** evaluar herramientas físicas con cámara real y documentar los resultados; demostrar la caja/puerta simuladas en el dashboard. La maqueta y su electrónica son opcionales para una versión futura. Véase [alcance actual](ALCANCE_ACTUAL.md). Las ejecuciones anteriores conservan su fecha.
+
 Última revisión ejecutada: 18 de octubre de 2026.
 
 ## Comprobaciones ejecutadas

@@ -1,5 +1,7 @@
 # Plan de trabajo del proyecto
 
+**Prioridad de entrega (16/11/2026):** cerrar dataset, entrenamiento, evaluación independiente y ensayo en vivo con objetos físicos; mostrar la caja/puerta simuladas en el dashboard. Los ciclos integrales aportan evidencia complementaria. La impresión 3D y la electrónica son futuras y opcionales. [Alcance vigente](../ALCANCE_ACTUAL.md).
+
 ## 1. Propósito y punto de partida
 
 Este plan convierte la metodología de `docs/AVANCE3_METODOLOGIA.md` en actividades asignables, secuenciadas y verificables. Atiende la organización del equipo solicitada por la [guía del Avance 3](https://avance3proyectoaula.netlify.app/), conservada en `docs/avances/fuentes/guia_avance3.md`, y sirve para cerrar el prototipo existente sin presentar como terminadas las validaciones que todavía requieren personas, dispositivos o evidencia institucional.

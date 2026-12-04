@@ -1,5 +1,7 @@
 # Avance 3 — VI. Metodología
 
+**Alcance actualizado (16/11/2026):** la evaluación con objetos y cámara reales es el resultado principal. La caja/puerta se simulan en el dashboard y la maqueta impresa con electrónica es opcional para una versión futura. Véase [alcance y criterios de cierre](ALCANCE_ACTUAL.md).
+
 ## Propósito y alcance del apartado
 
 Esta metodología explica cómo se analiza, diseña, construye y evalúa el proyecto **Sistema de préstamo de herramientas basado en autómatas finitos y verificación visual**, conforme al título común de `docs/avances/BASE_PROYECTO.md`. Se organiza en las cinco fases solicitadas por la [guía del Avance 3](https://avance3proyectoaula.netlify.app/), conservada en `docs/avances/fuentes/guia_avance3.md`: análisis del problema, diseño de la solución, implementación o construcción, pruebas y validación, y documentación y presentación.
@@ -51,7 +53,7 @@ El análisis combinará síntesis cualitativa de requisitos e incidencias con me
 
 Se adoptan los objetivos de la base común `docs/avances/BASE_PROYECTO.md` y se asignan identificadores para facilitar la trazabilidad.
 
-**Objetivo general (OG).** Desarrollar un prototipo local de préstamo de una herramienta que aplique autómatas finitos para controlar operaciones, conservar registros y verificar retiros y devoluciones con evidencia visual.
+**Objetivo general (OG).** Desarrollar y evaluar un prototipo local de reconocimiento de herramientas físicas mediante cámara real, integrado con autómatas finitos, registro persistente y un dashboard que simule la caja y la puerta del proceso de préstamo de una herramienta.
 
 - **OE1.** Modelar inventario y operación mediante estados, eventos y transiciones, y definir un reconocedor de trazas que permita explicar ciclos válidos e inválidos.
 - **OE2.** Implementar el motor, el almacenamiento SQLite y las interfaces de control y monitor, preservando la unicidad de préstamos activos y el rechazo de acciones inválidas.
