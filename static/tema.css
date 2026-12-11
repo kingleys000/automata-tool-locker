@@ -1,0 +1,49 @@
+/* Paleta de la portada: verde carbón, tinta marfil y acentos lima. */
+:root {
+  color-scheme: dark;
+  --paper: #0c1210;
+  --surface: #121c17;
+  --soft: #19271d;
+  --field: #101913;
+  --ink: #f0f3eb;
+  --muted: #bbc6bd;
+  --line: #344439;
+  --outline: #667c66;
+  --accent: #bcf58b;
+  --accent-ink: #bcf58b;
+  --on-accent: #14200e;
+  --selected: #263924;
+  --stage-edge: #131c17;
+  --stage-light: #3f4b3e;
+  --texture-opacity: .43;
+  --orange: #f6ba7d;
+  --orange-light: #392b1c;
+  --red: #ffaba7;
+  --red-soft: #3e2425;
+  --blue: #abd6ef;
+  --blue-soft: #21303c;
+  --teal: var(--accent-ink);
+  --teal-light: var(--selected);
+}
+:root[data-tema="claro"] {
+  color-scheme: light;
+  --paper: #f3f5ee;
+  --surface: #fcfdf7;
+  --soft: #eaf0e4;
+  --field: #ffffff;
+  --ink: #19251b;
+  --muted: #495a4c;
+  --line: #c3cec0;
+  --outline: #74866f;
+  --accent-ink: #385d26;
+  --selected: #e2f1d4;
+  --stage-edge: #d4dece;
+  --stage-light: #f6f8ec;
+  --texture-opacity: .13;
+  --orange: #854910;
+  --orange-light: #fff0db;
+  --red: #9e343a;
+  --red-soft: #fce8e6;
+  --blue: #306382;
+  --blue-soft: #e5f0f8;
+}

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Secuencia · Control de herramientas</title>
+  <link rel="stylesheet" href="../componentes.css">
+  <link rel="stylesheet" href="secuencia.css">
+  <script type="importmap">{"imports":{"three":"/hardware/caja_v1/visor/vendor/three.module.js","three/addons/":"/hardware/caja_v1/visor/vendor/addons/"}}</script>
+  <script type="module" src="secuencia.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="mark" viewBox="0 0 40 32">
+        <path d="M3 5h7v22H3zM14 5h7v22h-7zM25 5l11 11-11 11z" fill="currentColor"/>
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 24 24">
+        <path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="door" viewBox="0 0 24 24">
+        <path d="M3 20h18M6 19V4h12v15M15 12h.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="door-open" viewBox="0 0 24 24">
+        <path d="M3 20h18M6 19V5l9-3v17l-9 3m10-17h3v14m-7-7h.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="box" viewBox="0 0 64 48">
+        <g fill="none" stroke="currentColor" stroke-width="2.25" stroke-linejoin="round">
+          <path d="M9 13 29 5l23 8-19 10zM9 13v23l24 9 19-10V13M33 23v22"/>
+          <path d="m19 9 24 9v7l-5 2v-7L14 12z" fill="currentColor"/>
+          <path d="m15 29 8 3m-8 1 5 2" stroke-linecap="round"/>
+        </g>
+      </symbol>
+      <symbol id="lift" viewBox="0 0 64 48">
+        <g fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m5 32 15-6 17 6-15 7zM5 32v6l17 6 15-6v-6"/>
+          <path d="M22 23V5m-7 7 7-7 7 7"/>
+          <path d="m42 35 3-1 10-19-4-2-11 19z" fill="currentColor"/>
+          <path d="m43 11 5-6 9 4 5 6-3 4-7-4-2-3z" fill="currentColor"/>
+        </g>
+      </symbol>
+      <symbol id="use" viewBox="0 0 64 48">
+        <g fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 39 32 17l4 4-20 22z" fill="currentColor"/>
+          <path d="M21 11c4-6 12-8 18-2l7 6-4 5 2 2-4 4-13-13z" fill="currentColor"/>
+          <path d="M8 21c2-6 5-10 9-13M6 12l3-4m33 25 5 3m0-9 7 1m-16 9 2 5"/>
+        </g>
+      </symbol>
+      <symbol id="return" viewBox="0 0 64 48">
+        <g fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m5 32 15-6 17 6-15 7zM5 32v6l17 6 15-6v-6"/>
+          <path d="M43 7H28c-5 0-7 3-7 7v10m-7-7 7 7 7-7"/>
+          <path d="m42 38 3-1 10-19-4-2-11 19z" fill="currentColor"/>
+          <path d="m43 14 5-6 9 4 5 6-3 4-7-4-2-3z" fill="currentColor"/>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+  <header class="masthead">
+    <h1><svg aria-hidden="true" viewBox="0 0 40 32"><use href="#mark"/></svg>Secuencia</h1>
+    <a href="../index.html"><svg aria-hidden="true"><use href="#arrow"/></svg> Propuestas</a>
+  </header>
+  <main>
+    <section class="scene" aria-labelledby="tool-name">
+      <div class="model" id="model" role="group" aria-label="Modelo tridimensional de la caja"></div>
+      <div class="tool">
+        <h2 id="tool-name">Martillo</h2>
+        <p class="door"><svg aria-hidden="true"><use id="door-icon" href="#door"/></svg><span id="door-state">Puerta cerrada</span></p>
+      </div>
+      <div class="camera" id="camera" role="group" aria-label="Cámara"></div>
+    </section>
+    <section class="operator" aria-label="Secuencia de la demostración">
+      <ol class="strip" aria-label="Etapas">
+        <li aria-current="step"><svg aria-hidden="true" viewBox="0 0 64 48"><use href="#box"/></svg><span>En caja</span></li>
+        <li><svg aria-hidden="true" viewBox="0 0 64 48"><use href="#lift"/></svg><span>Retirada</span></li>
+        <li><svg aria-hidden="true" viewBox="0 0 64 48"><use href="#use"/></svg><span>En uso</span></li>
+        <li><svg aria-hidden="true" viewBox="0 0 64 48"><use href="#return"/></svg><span>Devolución</span></li>
+      </ol>
+      <div class="command">
+        <span class="mode">Simulación manual</span>
+        <button id="next" type="button"><span>Solicitar martillo</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
+      <p class="sr" id="announcement" role="status"></p>
+    </section>
+  </main>
+</body>
+</html>

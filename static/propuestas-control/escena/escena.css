@@ -1,0 +1,146 @@
+@font-face {
+  font-family: Barlow;
+  src: url("../../propuesta-landing/assets/barlow-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: Barlow;
+  src: url("../../propuesta-landing/assets/barlow-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("../../propuesta-landing/assets/barlow-condensed-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+:root {
+  color-scheme: dark;
+  --fondo: #171819;
+  --texto: #faf8ef;
+  --ambar: #ffcf66;
+  --estado: #bfe89b;
+  --margen: clamp(16px, 4vw, 70px);
+  font-family: Barlow, "Segoe UI", sans-serif;
+  color: var(--texto);
+  background: var(--fondo);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+button, a { font: inherit; }
+button { cursor: pointer; }
+button:focus-visible, a:focus-visible { outline: 3px solid var(--ambar); outline-offset: 4px; }
+.simbolos { position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none; }
+.identidad svg, nav svg, .puerta svg, .mando svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.escena { min-height: 100vh; min-height: 100svh; display: grid; grid-template-rows: auto minmax(330px, 1fr) auto; }
+.cabecera, .mando { padding-inline: var(--margen); }
+.cabecera {
+  min-height: clamp(60px, 8.5vh, 88px);
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  background: #171819; border-bottom: 1px solid #75736a4d;
+}
+.identidad, nav, nav a, .solo-icono, .puerta, .mando, .accion, .clase, .herramienta {
+  display: flex; align-items: center;
+}
+.identidad { gap: 12px; }
+.marca { width: 30px; height: 30px; color: var(--ambar); }
+h1 { font-size: 25px; font-weight: 600; letter-spacing: -.045em; margin: 0; }
+.demo { padding: 3px 8px; border: 1px solid #79796c; border-radius: 3px; color: #d6d5c8; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .09em; }
+nav { gap: 12px; }
+nav a, .solo-icono {
+  justify-content: center; min-height: 44px; gap: 8px; color: #e4e1d7; text-decoration: none;
+  border: 0; background: transparent; font-weight: 600; font-size: 14px; border-radius: 5px;
+}
+nav a { padding-inline: 8px; }
+.solo-icono { width: 44px; }
+nav svg { width: 19px; height: 19px; }
+nav a:hover, .solo-icono:hover { background: #313232; }
+[hidden] { display: none !important; }
+.teatro {
+  isolation: isolate; overflow: hidden; position: relative;
+  background: radial-gradient(ellipse at 45% 48%, #49453a 0%, #2c2b27 37%, #1e1f1f 66%, #171819 100%);
+}
+.teatro::before {
+  content: ""; position: absolute; inset: 0; z-index: -2;
+  background-image: radial-gradient(#e8d9ad22 .7px, transparent .8px);
+  background-size: 15px 15px;
+  mask-image: linear-gradient(to right, #000, transparent 44%, #000);
+}
+.suelo {
+  pointer-events: none; position: absolute; z-index: -1; inset: 53% -40% -60%;
+  background-image: linear-gradient(to right, #ead8a51c 1px, transparent 1px), linear-gradient(to bottom, #ead8a51c 1px, transparent 1px);
+  background-size: 70px 52px; transform: perspective(240px) rotateX(53deg);
+  transform-origin: center; mask-image: linear-gradient(to bottom, transparent, #000 46%);
+}
+.orbita {
+  pointer-events: none; position: absolute; left: 18%; right: 24%; bottom: 10%; height: 21%;
+  border: 1px solid #f5cc705a; border-radius: 50%; transform: rotate(-3deg);
+  box-shadow: 0 0 21px #d3ae6c0a;
+}
+.modelo { position: absolute; inset: 0 6% 0 0; }
+.modelo canvas { display: block; }
+.puerta {
+  position: absolute; left: var(--margen); top: clamp(18px, 3vw, 40px); gap: 8px;
+  padding: 7px 12px; border: 1px solid #807d6b78; border-radius: 999px; color: #e3dfd2;
+  background: #191a18dc; font-size: 14px; font-weight: 600; pointer-events: none;
+}
+.puerta svg { width: 21px; height: 21px; color: var(--ambar); }
+.camara {
+  position: absolute; top: clamp(18px, 3vw, 40px); right: var(--margen);
+  width: clamp(170px, 17vw, 260px); aspect-ratio: 16 / 10; border: 1px solid #74746e;
+  border-radius: 10px; overflow: hidden; background: #202322; box-shadow: 0 12px 34px #0007;
+}
+.mando {
+  position: relative; gap: clamp(12px, 1.7vw, 28px); padding-block: clamp(18px, 3vh, 40px);
+  background: #1b1c1e; border-top: 1px solid #55564d;
+}
+.herramienta {
+  width: clamp(48px, 5.6vw, 88px); aspect-ratio: 1; justify-content: center;
+  border: 1px solid #5a5a51; border-radius: 15%; background: #292a29; color: var(--ambar);
+}
+.herramienta svg { width: 60%; height: 60%; stroke-width: 1.45; }
+.lectura { min-width: 0; }
+.clase {
+  gap: 7px; font-size: clamp(11px, 1vw, 15px); font-weight: 600; letter-spacing: .12em;
+  text-transform: uppercase; color: #c7c8bb;
+}
+.clase i { width: 8px; height: 8px; border-radius: 50%; background: var(--estado); }
+h2 { color: var(--texto); margin: 0; font: 700 clamp(34px, 4.9vw, 82px)/1 "Barlow Condensed", Barlow, sans-serif; letter-spacing: -.018em; }
+.accion {
+  gap: clamp(12px, 2vw, 36px); justify-content: space-between; margin-left: auto; flex-shrink: 0;
+  padding: 0 clamp(16px, 2vw, 38px); min-height: clamp(50px, 7vh, 74px); border: none;
+  border-radius: 6px; color: #1b1b17; background: var(--ambar); font-weight: 600; font-size: clamp(16px, 1.35vw, 23px);
+}
+.accion:hover { background: #ffe29e; }
+.accion:active { background: #f3bd48; }
+.accion svg { width: 22px; height: 22px; }
+@media (max-width: 700px) {
+  .modelo { inset: 10% 0 0; }
+  .camara { width: clamp(135px, 25vw, 170px); }
+  .mando { flex-wrap: wrap; }
+}
+@media (max-width: 510px) {
+  .escena { grid-template-rows: auto minmax(340px, 1fr) auto; }
+  .camara { top: 14px; right: 12px; }
+  .puerta { top: 14px; left: 12px; padding: 5px 8px; font-size: 12px; }
+  .puerta svg { width: 17px; height: 17px; }
+  .modelo { inset: 80px 0 0; }
+  .marca { width: 23px; height: 23px; }
+  .identidad, nav { gap: 6px; }
+  .accion { width: 100%; }
+}
+@media (max-width: 355px) {
+  .cabecera { gap: 6px; }
+  .identidad { gap: 5px; }
+  nav a, .solo-icono { padding: 0; }
+  nav a svg { display: none; }
+  .solo-icono { width: 36px; }
+}

@@ -34,7 +34,8 @@ OPERATION = {
     ],
 }
 DEFINITIONS = {"inventario": INVENTORY, "operacion": OPERATION}
-CLASSES = ("martillo", "destornillador", "alicate", "vacio", "otros")
+TOOLS = {"martillo": "Martillo", "destornillador": "Destornillador", "alicate": "Alicate"}
+CLASSES = (*TOOLS, "vacio", "otros")
 
 
 def transition(machine, state, event):

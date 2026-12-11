@@ -53,30 +53,19 @@ function updateGraph(machine,current,last){
 
 function updateControls(){
  if(mode!=="control"||!snapshot)return;
- const s=snapshot.state,disabled=!online||busy;
- const available={solicitar:s.operation==="Inactiva"&&s.inventory==="Disponible",devolver:s.operation==="Inactiva"&&s.inventory==="Prestada",cerrar:["Esperando retiro","Esperando depósito"].includes(s.operation),cancelar:s.operation==="Esperando retiro",reintentar:s.operation==="Incidencia",finalizar:s.operation==="Completada",puerta_abierta:s.operation==="Abriendo",puerta_cerrada:s.operation==="Cerrando",aprobar:s.operation==="Inactiva"&&s.inventory==="En revisión",danada:s.operation==="Inactiva"&&s.inventory==="En revisión",reparada:s.operation==="Inactiva"&&s.inventory==="Fuera de servicio"};
- document.querySelectorAll("[data-action]").forEach(button=>button.disabled=disabled||!available[button.dataset.action]);
- $("presence").disabled=disabled||!s.hardware_connected;$("sensor-connected").disabled=disabled;
- $("start-camera").disabled=disabled||snapshot.camera_device.running;$("stop-camera").disabled=disabled||!snapshot.camera_device.running;$("capture-image").disabled=disabled||!snapshot.camera_device.preview_ready;
- $("user-name").textContent=snapshot.users.find(user=>user.code===$("user-code").value.trim())?.name||"Código no registrado";
+ actualizarMesa(snapshot,online,busy);
 }
 
 function render(data){
- snapshot=data;$("inventory-state").textContent=data.state.inventory;$("operation-state").textContent=data.state.operation;
- $("operation-mode").textContent=({prestamo:"Préstamo",devolucion:"Devolución",cancelacion:"Cancelación"}[data.state.mode]||"Sin operación activa")+(data.state.owner?" · Usuario "+data.state.owner:"");
+ snapshot=data;$("inventory-state").textContent=data.state.inventory;
+ $("graph-tool-name").textContent="Ciclo de la herramienta · "+data.tool.name;
  $("recognition-state").textContent=data.camera.stable_label?labels[data.camera.stable_label]:data.camera.fresh?"Verificando…":"Sin evidencia";
  $("recognition-detail").textContent=data.camera.fresh?`${labels[data.camera.label]} · puntuación ${(100*data.camera.confidence).toFixed(0)} %${data.camera.stable_label?" · estable":" · aún no estable"}`:data.camera_device.model_ready?"Cámara sin observaciones recientes":"Modelo o cámara pendientes";
- $("event-count").replaceChildren(document.createTextNode(data.revision+" "),textNode("small","eventos"));$("last-sync").textContent="Sincronizado "+timeText(data.server_time);$("system-message").textContent=data.state.message;
+ $("system-message").textContent=data.state.message;
+ if(mode==="control")$("system-message").hidden=data.state.operation!=="Incidencia";
  for(const event of data.events)history.set(event.seq,event);cursor=data.cursor;
  updateGraph("inventario",data.state.inventory,data.last_transitions.inventario);updateGraph("operacion",data.state.operation,data.last_transitions.operacion);
- if(mode==="control"){
-  if(!busy){$("presence").checked=data.state.presence;$("sensor-connected").checked=data.state.hardware_connected;}
-  $("locker").classList.toggle("open",!data.state.door_closed);$("locker").classList.toggle("present",data.state.presence);$("locker-led").className="led "+data.led;$("locker-led").setAttribute("aria-label","LED "+data.led.replaceAll("_"," "));$("door-status").textContent="Puerta "+(data.state.door_closed?"cerrada":"abierta");$("led-status").textContent="LED "+data.led.replaceAll("_"," ");$("locker-presence-label").textContent="Sensor: "+(data.state.presence?"objeto presente":"vacío");
-  $("loan-info").textContent=data.active_loan?`Préstamo #${data.active_loan.id} · Responsable ${data.active_loan.user_code} · ${new Date(data.active_loan.borrowed_at).toLocaleString("es-CO",{timeZone:"America/Bogota"})}`:"Sin préstamo activo.";
-  $("camera-status").textContent=data.camera_device.status;$("model-badge").textContent=data.camera_device.model_ready?"Modelo activo":"Modelo pendiente";$("model-badge").className="pill "+(data.camera_device.model_ready?"success":"warning");$("model-help").hidden=data.camera_device.model_ready;
-  if(!data.camera_device.preview_ready){$("camera-image").hidden=true;$("camera-placeholder").hidden=false;}
-  updateControls();
- }
+ updateControls();
  renderHistory();
 }
 
@@ -86,17 +75,31 @@ function renderHistory(){
  $("history-total").textContent=history.size+" eventos recibidos";const body=$("history-body");body.replaceChildren();
  for(const event of events.slice(0,200)){
   const row=document.createElement("tr"),when=document.createElement("td"),source=document.createElement("td"),what=document.createElement("td"),result=document.createElement("td");
-  when.append(textNode("strong","#"+event.seq),textNode("small",timeText(event.time)));source.append(sourceTag(event.source));what.append(textNode("strong",event.machine?`${event.previous} → ${event.current}`:event.event.replaceAll("_"," ")),textNode("small",event.message));
+  when.append(textNode("strong","#"+event.seq),textNode("small",timeText(event.time)));source.append(sourceTag(event.source));what.append(textNode("strong",event.machine?`${event.previous} → ${event.current}`:event.event.replaceAll("_"," ")),textNode("small",(event.machine && event.tool ? labels[event.tool]+" · " : "")+event.message));
   result.append(textNode("span",!event.accepted?"Rechazado":event.current==="Incidencia"?"Incidencia":event.machine?"Transición":"Registrado",!event.accepted?"result-rejected":event.current==="Incidencia"?"result-incident":"result-ok"));row.append(when,source,what,result);body.append(row);
  }
  if(!events.length){const row=document.createElement("tr"),cell=textNode("td","No hay eventos para este filtro.","empty-state");cell.colSpan=4;row.append(cell);body.append(row);}
 }
 
+let stateReads = Promise.resolve();
+function refreshState(){
+ const read = stateReads.then(async () => {
+   const response=await fetch("/api/estado?desde="+cursor,{cache:"no-store",signal:AbortSignal.timeout(4000)});
+   if(!response.ok)throw new Error("Sin respuesta");
+   const data=await response.json();
+   if(data.revision<cursor){history.clear();cursor=0;return 10;}
+   online=true;$("connection").textContent="Conectado";$("connection").className="connection";$("offline-banner").hidden=true;
+   render(data);
+   return data.has_more ? 10 : 500;
+ });
+ stateReads=read.catch(()=>{});
+ return read;
+}
 async function poll(){
  let delay=500;
- try{const response=await fetch("/api/estado?desde="+cursor,{cache:"no-store",signal:AbortSignal.timeout(4000)});if(!response.ok)throw new Error("Sin respuesta");const data=await response.json();if(data.revision<cursor){history.clear();cursor=0;return;}
- online=true;$("connection").textContent="Conectado";$("connection").className="connection";$("offline-banner").hidden=true;render(data);if(data.has_more)delay=10;
- }catch(error){online=false;$("connection").textContent="Desconectado";$("connection").className="connection offline";$("offline-banner").hidden=false;updateControls();delay=1500;}finally{setTimeout(poll,delay);}
+ try{delay=await refreshState();}
+ catch(error){online=false;$("connection").textContent="Desconectado";$("connection").className="connection offline";$("offline-banner").hidden=false;updateControls();delay=1500;}
+ finally{setTimeout(poll,delay);}
 }
 
 function actionId(){return globalThis.crypto?.randomUUID?.()||Array.from(globalThis.crypto.getRandomValues(new Uint8Array(16)),v=>v.toString(16).padStart(2,"0")).join("");}
@@ -104,20 +107,28 @@ async function send(action,payload={}){
  if(!online||busy)return;busy=true;updateControls();
  const signature=JSON.stringify({action,payload});
  const envelope=pendingAction?.signature===signature?pendingAction.envelope:{action,payload,id:actionId()};pendingAction={signature,envelope};
- try{const response=await fetch("/api/acciones",{method:"POST",headers:{"Content-Type":"application/json","X-Control-Token":token},body:JSON.stringify(envelope),signal:AbortSignal.timeout(12000)});const result=await response.json();pendingAction=null;toast(result.message,!result.ok);}
+ try{
+  const response=await fetch("/api/acciones",{method:"POST",headers:{"Content-Type":"application/json","X-Control-Token":token},body:JSON.stringify(envelope),signal:AbortSignal.timeout(12000)});
+  const result=await response.json();
+  pendingAction=null;
+  if(!result.ok || action!=="seleccionar")toast(result.message,!result.ok);
+  try { await refreshState(); }
+  catch { online=false;$("offline-banner").hidden=false; }
+ }
  catch(error){toast("No se pudo confirmar el resultado. Consulta el historial; al repetir la misma acción se reutilizará su identificador.",true,true);}
  finally{busy=false;updateControls();}
 }
 
 if(mode==="control"){
- document.querySelectorAll("[data-action]").forEach(button=>button.addEventListener("click",()=>send(button.dataset.action,{code:$("user-code").value.trim()})));
+ document.querySelectorAll("[data-action]").forEach(button=>button.addEventListener("click",()=>send(button.dataset.action,{code:$("user-code").value.trim(),tool:snapshot.state.tool,guided:true})));
+ for(const card of document.querySelectorAll("[data-tool]"))card.addEventListener("click",()=>{if(snapshot?.state.tool!==card.dataset.tool)send("seleccionar",{tool:card.dataset.tool});});
+ $("toggle-camera").addEventListener("click",()=>$(snapshot?.camera_device.running ? "stop-camera" : "start-camera").click());
  $("user-code").addEventListener("input",updateControls);$("presence").addEventListener("change",event=>send("presencia",{value:event.target.checked}));$("sensor-connected").addEventListener("change",event=>send("conexion_sensor",{value:event.target.checked}));
  $("start-camera").addEventListener("click",()=>send("camara_iniciar",{source:Number($("camera-source").value),roi:["x","y","w","h"].map(key=>Number($("roi-"+key).value))}));$("stop-camera").addEventListener("click",()=>send("camara_detener"));
  $("capture-image").addEventListener("click",()=>send("capturar",{label:$("capture-label").value,split:$("capture-split").value,session:$("capture-session").value.trim()}));
- $("camera-image").addEventListener("load",()=>{$("camera-image").hidden=false;$("camera-placeholder").hidden=true;});$("camera-image").addEventListener("error",()=>{$("camera-image").hidden=true;$("camera-placeholder").hidden=false;});
+ $("camera-image").addEventListener("load",()=>{const visible=online&&snapshot?.camera_device.preview_ready;$("camera-image").hidden=!visible;$("camera-placeholder").hidden=visible;});$("camera-image").addEventListener("error",()=>{$("camera-image").hidden=true;$("camera-placeholder").hidden=false;});
  setInterval(()=>{if(online&&snapshot?.camera_device.preview_ready)$("camera-image").src="/api/camara/imagen?t="+Date.now();},800);
  fetch("/api/conexion").then(response=>response.json()).then(data=>{$("tablet-urls").replaceChildren();for(const url of data.urls){const link=textNode("a",url);link.href=url;link.target="_blank";link.rel="noopener";$("tablet-urls").append(link);}if(!data.urls.length)$("tablet-urls").textContent="Consulta la dirección IPv4 del computador con ipconfig.";}).catch(()=>$("tablet-urls").textContent="Consulta la dirección IPv4 con ipconfig y abre http://IP:8000/monitor.");
 }
 $("history-filter").addEventListener("change",renderHistory);
-if($("focus-diagrams"))$("focus-diagrams").addEventListener("click",()=>{const focused=document.body.classList.toggle("focus-mode");$("focus-diagrams").setAttribute("aria-pressed",String(focused));$("focus-diagrams").textContent=focused?"Vista completa":"Ampliar diagramas";window.scrollTo({top:0,behavior:"instant"});});
 poll();

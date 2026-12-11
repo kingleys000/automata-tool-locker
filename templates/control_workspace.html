@@ -1,0 +1,97 @@
+<svg class="symbol-bank" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <symbol id="i-user" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M5.5 16c1-4 6-4 7 0M15 9h4m-4 4h3"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5v10l-10 5-10-5zm0 0 10 5 10-5m-10 5v10M7 4.5l10 5"/></symbol>
+    <symbol id="i-take" viewBox="0 0 24 24"><path d="m2 15 7-3 7 3-7 3zm0 0v4l7 3 7-3v-4m2-4V2m-4 4 4-4 4 4"/></symbol>
+    <symbol id="i-return" viewBox="0 0 24 24"><path d="m2 15 7-3 7 3-7 3zm0 0v4l7 3 7-3v-4m2-13v9m-4-4 4 4 4-4"/></symbol>
+    <symbol id="i-verify" viewBox="0 0 24 24"><path d="m12 2 8 3v6c0 5-3 8-8 11-5-3-8-6-8-11V5z"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="3"/><path d="m16 10 6-3v10l-6-3"/></symbol>
+    <symbol id="i-martillo" viewBox="0 0 40 40">
+      <g transform="rotate(36 20 20)">
+        <path d="M16.8 13h4.8v12h-4.8z"/>
+        <path class="tool-grip" d="M16 22h6.4l.5 12a2.6 2.6 0 0 1-2.6 2.7h-2.2a2.6 2.6 0 0 1-2.6-2.7z"/>
+        <path class="tool-steel" d="M5.8 6.3h5l1.7 2h3.4l2-2h5.4c4.6 0 8.6 2.8 11 8.2-4-2.6-6.8-3.1-9.7-2l-2.4 2.8h-6l-2.2-2.5h-2l-1.3 1.6H5.8z"/>
+      </g>
+    </symbol>
+    <symbol id="i-destornillador" viewBox="0 0 40 40">
+      <g transform="rotate(40 20 20)">
+        <path class="tool-steel" d="M18.5 20V9l-1-2.5 1-4.5h3l1 4.5-1 2.5v11z"/>
+        <path class="tool-grip" d="M15.4 18h9.2v3.1l-1.1 1.6c1.5 2.8 1.9 5.7 1.7 9.4-.2 3.2-2 5.3-5.2 5.3s-5-2.1-5.2-5.3c-.2-3.7.2-6.6 1.7-9.4l-1.1-1.6z"/>
+        <path d="M15.8 21.1h8.4m-5.8 5.3-.2 6.2m3.4-6.2.2 6.2"/>
+      </g>
+    </symbol>
+    <symbol id="i-alicate" viewBox="0 0 40 40">
+      <g transform="rotate(-12 20 20)">
+        <path class="tool-steel" d="m13 4 4 .8 1.3 6.3 1.7 1.6 1.7-1.6L23 4.8l4-.8-.1 7.3-3 4.8 1.3 5.4-4.3 1.7-1-3.7-1 3.7-4.3-1.7 1.3-5.4-3-4.8z"/>
+        <path class="tool-grip" d="m15.5 20.8 4.1 1.6-4.2 12.9a2.4 2.4 0 0 1-4.6-1.5zm9 0-4.1 1.6 4.2 12.9a2.4 2.4 0 0 0 4.6-1.5z"/>
+        <circle cx="20" cy="16.5" r="1.5"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+<div id="offline-banner" class="notice danger" hidden>Sin conexión. El inventario muestra la última actualización recibida.</div>
+<section class="feria" aria-label="Centro de control">
+  <aside class="tool-rail">
+    <h1>Centro de <em>control</em></h1>
+    <div class="operator-id">
+      <label for="user-code">Código de usuario</label>
+      <input id="user-code" list="user-codes" maxlength="32" autocomplete="off" placeholder="Escribe tu código">
+      <datalist id="user-codes"></datalist>
+      <span id="user-name" aria-live="polite">Selecciona tu usuario</span>
+    </div>
+    <h2>Herramientas</h2>
+    <div class="catalog" role="group" aria-label="Seleccionar herramienta">
+      {% for id, name in tools.items() %}
+      <button type="button" class="catalog-tool" data-tool="{{ id }}" aria-pressed="false" disabled>
+        <svg class="tool-icon" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#i-{{ id }}"/></svg>
+        <span><strong>{{ name }}</strong><small data-status>Consultando…</small></span>
+      </button>
+      {% endfor %}
+    </div>
+  </aside>
+  <div class="operation-table">
+    <section class="fair-stage" aria-label="Caja virtual y cámara">
+      <div class="stage-heading"><span class="micro-caption">Caja virtual</span><h2 id="tool-title">Herramienta</h2></div>
+      <div id="fair-model" role="img" aria-label="Cargando la caja 3D"></div>
+      <div class="live-camera">
+        <div class="camera-cap"><svg aria-hidden="true"><use href="#i-camera"/></svg>Cámara real</div>
+        <div class="live-frame"><img id="camera-image" alt="Imagen de la zona de reconocimiento" hidden><span id="camera-placeholder">Sin señal</span></div>
+        <button id="toggle-camera" type="button" disabled>Iniciar cámara</button>
+      </div>
+      <div class="stage-foot"><span id="door-status">Puerta cerrada</span><span id="scene-source">Esperando inventario</span></div>
+    </section>
+    <ol class="process-strip" aria-label="Progreso de la operación">
+      {% for icon, label in [('user','Identificar'),('box','Solicitar'),('take','Retirar'),('verify','Verificar')] %}
+      <li><svg aria-hidden="true"><use href="#i-{{ icon }}"/></svg><span>{{ label }}</span></li>
+      {% endfor %}
+    </ol>
+    <div class="fair-command">
+      <div aria-live="polite"><span id="inventory-state">Consultando…</span><h2 id="command-title">Ingresa tu código</h2><p id="command-hint"></p></div>
+      <div class="fair-actions">
+        <button data-action="solicitar" class="primary" disabled>Solicitar herramienta</button>
+        <button data-action="devolver" class="primary" hidden>Iniciar devolución</button>
+        <button data-action="finalizar" class="primary" hidden>Finalizar operación</button>
+        <button data-action="reintentar" class="primary" hidden>Reintentar</button>
+        <button data-action="cancelar" hidden>Cancelar reserva</button>
+      </div>
+    </div>
+  </div>
+</section>
+<p class="system-message" id="system-message" role="status">Consultando el estado del sistema…</p>
+<section class="service-tools" aria-label="Controles del sistema">
+  <details><summary>Cámara y sensores</summary>
+    <div class="service-body"><div class="service-stats">
+      <div><strong id="recognition-state">Sin evidencia</strong><small id="recognition-detail"></small></div>
+      <div><strong id="model-badge">Modelo pendiente</strong><small id="camera-status"></small></div>
+    </div>
+    {% include 'control_camera.html' %}
+    <label class="switch-row"><span>Sensor conectado</span><input id="sensor-connected" type="checkbox" role="switch"></label>
+    <div id="manual-sensors" hidden>
+      <label class="switch-row"><span>Presencia simulada</span><input id="presence" type="checkbox" role="switch"></label>
+      <div class="actions"><button data-action="puerta_abierta">Confirmar apertura</button><button data-action="cerrar">Cerrar y verificar</button><button data-action="puerta_cerrada">Confirmar cierre</button></div>
+    </div></div>
+  </details>
+  <details><summary>Revisión del encargado</summary>
+    <div class="service-body"><p id="loan-info"></p><div class="actions"><button data-action="aprobar">Aprobar</button><button data-action="danada">Registrar daño</button><button data-action="reparada">Registrar reparación</button></div></div>
+  </details>
+</section>

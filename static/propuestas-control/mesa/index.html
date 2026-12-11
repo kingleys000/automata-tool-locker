@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172827">
+  <title>Mesa de operación · Control</title>
+  <link rel="stylesheet" href="../componentes.css">
+  <link rel="stylesheet" href="mesa.css">
+</head>
+<body>
+  <main class="bench">
+    <header class="topbar">
+      <div class="nameplate">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <h1>Mesa de operación</h1>
+      </div>
+      <div class="tools">
+        <span class="simulation"><i aria-hidden="true"></i> Simulación</span>
+        <a class="back" href="../index.html"><span aria-hidden="true">↗</span> Propuestas</a>
+      </div>
+    </header>
+
+    <div class="workbench">
+      <section class="rail" aria-labelledby="rail-heading">
+        <h2 id="rail-heading">Ciclo</h2>
+        <ol class="steps">
+          <li aria-current="step">
+            <span class="station" aria-hidden="true"><i class="lock"></i></span>
+            <span>Disponible</span>
+          </li>
+          <li>
+            <span class="station" aria-hidden="true"><i class="transfer out"></i></span>
+            <span>Retiro</span>
+          </li>
+          <li>
+            <span class="station" aria-hidden="true"><i class="clock"></i></span>
+            <span>Préstamo</span>
+          </li>
+          <li>
+            <span class="station" aria-hidden="true"><i class="transfer in"></i></span>
+            <span>Devolución</span>
+          </li>
+        </ol>
+      </section>
+
+      <section class="viewport" aria-label="Caja de herramientas en tres dimensiones">
+        <div class="ruler" aria-hidden="true"></div>
+        <div class="box-area" id="model"></div>
+        <div class="camera" id="camera" aria-label="Vista de la cámara"></div>
+        <div class="scene-caption">
+          <span class="compartment">Caja 01</span>
+          <span class="door"><i aria-hidden="true"></i><span id="door-label">Puerta cerrada</span></span>
+        </div>
+      </section>
+
+      <section class="console" aria-label="Control del préstamo">
+        <div class="console-status">
+          <span class="tool-icon" aria-hidden="true"><i></i></span>
+          <div aria-live="polite" aria-atomic="true">
+            <p class="console-label">Martillo</p>
+            <h2 id="state">En la caja</h2>
+          </div>
+        </div>
+        <button type="button" class="action" id="action" disabled>
+          <span id="action-label">Solicitar martillo</span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </button>
+      </section>
+    </div>
+  </main>
+  <script type="importmap">{"imports":{"three":"/hardware/caja_v1/visor/vendor/three.module.js","three/addons/":"/hardware/caja_v1/visor/vendor/addons/"}}</script>
+  <script type="module" src="mesa.js"></script>
+</body>
+</html>

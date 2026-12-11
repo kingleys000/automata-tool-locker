@@ -1,0 +1,28 @@
+<main class="monitor" aria-label="Monitor de autómatas">
+  <div class="monitor-toolbar">
+    <div class="monitor-context">
+      <strong id="monitor-mode">En vivo</strong>
+      <span id="example-step" role="status"></span>
+    </div>
+    <div class="monitor-actions">
+      <button id="example-toggle" type="button" disabled>Ver ejemplo</button>
+      <div id="example-controls" hidden>
+        <button id="example-prev" type="button">Anterior</button>
+        <button id="example-next" type="button">Siguiente</button>
+      </div>
+    </div>
+  </div>
+  {% for machine, title, state_id in [('inventario', 'Inventario', 'inventory-state'), ('operacion', 'Operación', 'operation-state')] %}
+  <section class="automaton" aria-labelledby="titulo-{{ machine }}">
+    <header>
+      <h2 id="titulo-{{ machine }}">{{ title }}{% if machine == 'inventario' %} <em id="monitor-tool"></em>{% endif %}</h2>
+      <span class="current" id="{{ state_id }}" aria-live="polite">Conectando…</span>
+    </header>
+    <div id="graph-{{ machine }}" class="diagram" tabindex="0" role="group" aria-label="{{ title }} en tres dimensiones" aria-describedby="gestos"></div>
+    <p class="transition" id="transition-{{ machine }}" aria-live="polite"></p>
+  </section>
+  {% endfor %}
+  <span class="sr-only" id="gestos">Arrastra para girar el diagrama o usa las flechas del teclado. Inicio restablece la vista. Toca una flecha del diagrama para leer su transición.</span>
+  <span class="sr-only" id="connection" role="status">Conectando</span>
+  <p id="offline-banner" role="status" hidden>Sin conexión · esperando al computador</p>
+</main>

@@ -10,9 +10,10 @@ import socket
 import threading
 from urllib.parse import urlsplit
 
-from flask import Flask, Response, jsonify, render_template, request
+from flask import Flask, Response, jsonify, render_template, request, send_from_directory
 
 from .camera import CameraManager
+from .automata import TOOLS
 from .engine import Engine
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -64,8 +65,24 @@ def create_app(config=None, database=None, clock=None, start_worker=False, root=
         response.headers["Cache-Control"] = "no-store"
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["Referrer-Policy"] = "same-origin"
-        response.headers["Content-Security-Policy"] = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+        scripts = "'self'"
+        if request.path == "/control" or (request.path.startswith("/static/propuestas-control/") and request.path.endswith(".html")):
+            # Mapa de importación de Three.js compartido por las tres maquetas.
+            scripts += " 'sha256-sW03Sjylnk4zfSzI7rmA7ng2ziumlf7b25K59KdmMeY='"
+        response.headers["Content-Security-Policy"] = f"default-src 'self'; script-src {scripts}; style-src 'self'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
         return response
+
+    @flask_app.get("/hardware/caja_v1/ensamblaje_preliminar.glb")
+    def locker_model():
+        return send_from_directory(ROOT / "hardware" / "caja_v1", "ensamblaje_preliminar.glb")
+
+    @flask_app.get("/hardware/caja_v1/stl/<any(09_destornillador,10_alicate):part>.stl")
+    def locker_tool_model(part):
+        return send_from_directory(ROOT / "hardware" / "caja_v1" / "stl", part + ".stl")
+
+    @flask_app.get("/hardware/caja_v1/visor/vendor/<path:asset>")
+    def locker_viewer_dependency(asset):
+        return send_from_directory(ROOT / "hardware" / "caja_v1" / "visor" / "vendor", asset)
 
     @flask_app.get("/")
     def landing():
@@ -79,7 +96,7 @@ def create_app(config=None, database=None, clock=None, start_worker=False, root=
 
     @flask_app.get("/control")
     def control():
-        return render_template("portal.html", mode="control", token=token, camera=camera.info())
+        return render_template("portal.html", mode="control", token=token, camera=camera.info(), tools=TOOLS)
 
     @flask_app.get("/api/estado")
     def state():
@@ -127,7 +144,7 @@ def create_app(config=None, database=None, clock=None, start_worker=False, root=
     def history():
         output = io.StringIO(newline="")
         writer = csv.writer(output)
-        columns = ["seq", "time", "machine", "event", "previous", "current", "source", "accepted", "message"]
+        columns = ["seq", "time", "machine", "event", "previous", "current", "source", "accepted", "message", "tool"]
         writer.writerow(columns)
         with engine.lock:
             for row in engine.db.execute("SELECT * FROM events ORDER BY seq"):

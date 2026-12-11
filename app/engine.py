@@ -9,7 +9,7 @@ import sqlite3
 import threading
 import time
 
-from .automata import CLASSES, DEFINITIONS, transition
+from .automata import CLASSES, DEFINITIONS, TOOLS, transition
 from .hardware import SimulatedHardware
 
 
@@ -31,6 +31,7 @@ class Engine:
         self.camera = {"connected": False, "label": None, "confidence": 0.0,
                        "error": "Cámara sin iniciar", "frame_id": -1, "timestamp": None}
         self.last_stable = None
+        self.last_scene_label = None
         self.verify_since = None
         if str(database) != ":memory:":
             Path(database).parent.mkdir(parents=True, exist_ok=True)
@@ -49,6 +50,8 @@ class Engine:
             CREATE TABLE IF NOT EXISTS requests (id TEXT PRIMARY KEY, payload TEXT NOT NULL, result TEXT NOT NULL);
         """)
         with self.db:
+            if "tool" not in {column["name"] for column in self.db.execute("PRAGMA table_info(events)")}:
+                self.db.execute("ALTER TABLE events ADD COLUMN tool TEXT NOT NULL DEFAULT 'martillo'")
             self.db.executemany("INSERT OR IGNORE INTO users VALUES (?, ?, ?)", [
                 ("1001", "Estudiante 1", "usuario"), ("1002", "Estudiante 2", "usuario"),
                 ("ADMIN", "Encargado", "encargado")])
@@ -56,8 +59,11 @@ class Engine:
             self.state = json.loads(row[0]) if row else {
                 "inventory": "Disponible", "operation": "Inactiva", "mode": None, "owner": None,
                 "door_closed": True, "presence": False, "hardware_connected": True,
-                "message": "Coloca el martillo y configura la cámara. Los sensores son simulados.",
+                "message": "Selecciona una herramienta e inicia la cámara.",
             }
+            self.state.setdefault("tool", "martillo")
+            self.state.setdefault("inventories", {tool: self.state["inventory"] if tool == "martillo" else "Disponible" for tool in TOOLS})
+            self.state.setdefault("guided", False)
             if not row:
                 self._event("inicializacion", "sistema", "Prototipo iniciado; sensores y puerta simulados.")
             elif self.state["operation"] not in ("Inactiva", "Completada", "Incidencia"):
@@ -72,8 +78,8 @@ class Engine:
         self.db.execute("INSERT OR REPLACE INTO state VALUES (1, ?)", (json.dumps(self.state),))
 
     def _event(self, event, source, message, machine=None, previous=None, current=None, accepted=True):
-        cursor = self.db.execute("INSERT INTO events(time,machine,event,previous,current,source,accepted,message) VALUES (?,?,?,?,?,?,?,?)",
-                                 (utc(), machine, event, previous, current, source, int(accepted), message))
+        cursor = self.db.execute("INSERT INTO events(time,machine,event,previous,current,source,accepted,message,tool) VALUES (?,?,?,?,?,?,?,?,?)",
+                                 (utc(), machine, event, previous, current, source, int(accepted), message, self.state["tool"]))
         return cursor.lastrowid
 
     def _move(self, machine, event, source, message):
@@ -81,6 +87,8 @@ class Engine:
         previous = self.state[key]
         current = transition(machine, previous, event)
         self.state[key] = current
+        if machine == "inventario":
+            self.state["inventories"][self.state["tool"]] = current
         self.state["message"] = message
         self._event(event, source, message, machine, previous, current)
 
@@ -130,7 +138,7 @@ class Engine:
         self._require(self.evidence(label), f"Falta evidencia reciente y estable de «{label}» durante dos segundos.")
 
     def _active_loan(self):
-        return self.db.execute("SELECT * FROM loans WHERE tool='martillo' AND returned_at IS NULL").fetchone()
+        return self.db.execute("SELECT * FROM loans WHERE tool=? AND returned_at IS NULL", (self.state["tool"],)).fetchone()
 
     def dispatch(self, action, payload, request_id):
         """Las acciones inválidas no mutan el estado; el rechazo sí se registra."""
@@ -163,35 +171,53 @@ class Engine:
                 raise
             return result
 
-    def _apply(self, action, payload):
+    def _apply(self, action, payload, source="usuario"):
         s = self.state
         code = payload.get("code", "")
+        tool = payload.get("tool", s["tool"])
+        self._require(isinstance(tool, str) and tool in TOOLS, "Herramienta desconocida.")
+        if action == "seleccionar":
+            self._require(s["operation"] == "Inactiva", "Finaliza la operación antes de cambiar de herramienta.")
+            s["tool"] = tool
+            s["inventory"] = s["inventories"][tool]
+            s["message"] = f"{TOOLS[tool]} · {s['inventory']}"
+            self._event("seleccion", "usuario", s["message"])
+            return
+        self._require(tool == s["tool"], "La selección cambió. Revisa la herramienta antes de continuar.")
         if action in ("solicitar", "devolver"):
             user = self._user(code)
             self._require(s["operation"] == "Inactiva", "Finaliza o recupera la operación actual antes de iniciar otra.")
             self._require(s["hardware_connected"] and s["door_closed"], "Se requiere sensor conectado y puerta cerrada.")
+            s["guided"] = payload.get("guided") is True
             if action == "solicitar":
                 self._require(s["inventory"] == "Disponible", "La herramienta no está disponible.")
+                self._vision(tool)
+                if s["guided"]:
+                    s["presence"] = True
                 self._require(s["presence"], "El sensor simulado no indica presencia.")
-                self._vision("martillo")
-                self._move("inventario", "solicitud_verificada", "usuario", "Martillo reservado. Orden de apertura enviada al simulador.")
+                self._move("inventario", "solicitud_verificada", "usuario", f"Reserva de {tool}. Orden de apertura enviada al simulador.")
                 s["mode"] = "prestamo"
             else:
                 self._require(s["inventory"] == "Prestada", "No hay una herramienta prestada para devolver.")
                 loan = self._active_loan()
                 self._require(loan is not None and loan["user_code"] == user["code"], "Selecciona el préstamo de su responsable.")
-                self._require(not s["presence"], "El compartimiento debe estar vacío antes de devolver.")
                 self._vision("vacio")
+                if s["guided"]:
+                    s["presence"] = False
+                self._require(not s["presence"], "El compartimiento debe estar vacío antes de devolver.")
                 s["mode"] = "devolucion"
             s["owner"] = user["code"]
             self.hardware.request("abrir")
-            self._move("operacion", "iniciar", "usuario", "Confirma la apertura con el sensor simulado.")
+            message = "Abriendo la puerta virtual." if s["guided"] else "Confirma la apertura con el sensor simulado."
+            self._move("operacion", "iniciar", "usuario", message)
         elif action == "puerta_abierta":
             self._require(s["hardware_connected"] and s["operation"] == "Abriendo", "No hay una apertura pendiente.")
             s["door_closed"] = False
             event = "abrir_deposito" if s["mode"] == "devolucion" else "abrir_retiro"
-            self._move("operacion", event, "simulador", "Puerta abierta simulada. Retira o deposita la herramienta real.")
+            instruction = f"Coloca el {tool} en la zona observada." if s["mode"] == "devolucion" else f"Retira el {tool} de la zona observada."
+            self._move("operacion", event, "simulador", "Puerta abierta. " + instruction)
         elif action == "presencia":
+            self._require(not s["guided"], "La cámara confirma la presencia durante esta operación.")
             value = payload.get("value")
             self._require(isinstance(value, bool), "La presencia debe ser un valor booleano.")
             self._require(s["hardware_connected"], "El sensor está desconectado.")
@@ -206,18 +232,19 @@ class Engine:
             self._require(s["hardware_connected"] and not s["door_closed"], "La puerta debe estar abierta y el sensor conectado.")
             if action == "cancelar":
                 self._require(s["mode"] in ("prestamo", "cancelacion"), "Solo puede cancelarse una reserva de préstamo.")
-                self._require(s["presence"], "Para cancelar, devuelve el martillo a la zona observada.")
-                self._vision("martillo")
+                self._require(s["presence"], f"Para cancelar, coloca {tool} en la zona observada.")
+                self._vision(tool)
                 s["mode"] = "cancelacion"
             else:
                 # Reintentar una cancelación permite decidir nuevamente entre retirar o devolver.
                 if s["mode"] == "cancelacion":
                     s["mode"] = "prestamo"
-                expected = "vacio" if s["mode"] == "prestamo" else "martillo"
-                self._require(s["presence"] == (expected == "martillo"), "El sensor simulado contradice la operación solicitada.")
+                expected = "vacio" if s["mode"] == "prestamo" else tool
+                self._require(s["presence"] == (expected == tool), "El sensor simulado contradice la operación solicitada.")
                 self._vision(expected)
             self.hardware.request("cerrar")
-            self._move("operacion", "solicitar_cierre", "usuario", "Orden de cierre enviada. Confirma el sensor de puerta.")
+            message = "Cerrando la puerta virtual." if s["guided"] else "Orden de cierre enviada. Confirma el sensor de puerta."
+            self._move("operacion", "solicitar_cierre", source, message)
         elif action == "puerta_cerrada":
             self._require(s["hardware_connected"] and s["operation"] == "Cerrando", "No hay un cierre pendiente.")
             s["door_closed"] = True
@@ -248,12 +275,15 @@ class Engine:
             self._require(s["operation"] == "Completada", "La operación aún no está completada.")
             self._move("operacion", "finalizar", "usuario", "Operación terminada. El registro permanece en el historial.")
             s["mode"] = s["owner"] = None
+            s["guided"] = False
         elif action in ("aprobar", "danada", "reparada"):
             self._user(code, admin=True)
             self._require(s["operation"] == "Inactiva", "Finaliza la operación antes de la revisión del encargado.")
             if action == "aprobar":
+                self._vision(tool)
+                if payload.get("guided") is True:
+                    s["presence"] = True
                 self._require(s["hardware_connected"] and s["door_closed"] and s["presence"], "Verifica presencia y cierre antes de aprobar.")
-                self._vision("martillo")
             event = {"aprobar": "aprobacion", "danada": "dano", "reparada": "reparacion"}[action]
             self._move("inventario", event, "usuario", {"aprobar": "Herramienta aprobada por el encargado.", "danada": "Herramienta fuera de servicio por revisión humana.", "reparada": "Reparación registrada; requiere una nueva revisión."}[action])
         else:
@@ -279,6 +309,10 @@ class Engine:
                 if stable and stable != self.last_stable:
                     self._event("reconocimiento_estable", "camara", f"Reconocimiento real estable: {stable}.")
                 self.last_stable = stable
+                if stable:
+                    self.last_scene_label = stable
+                    if self.state["guided"]:
+                        self.state["presence"] = stable != "vacio"
                 self._evaluate()
                 self._save()
             return True
@@ -299,18 +333,30 @@ class Engine:
 
     def _evaluate(self):
         s = self.state
+        if s["guided"] and s["hardware_connected"] and self._fresh():
+            if s["operation"] == "Abriendo":
+                self._apply("puerta_abierta", {})
+                return
+            if s["operation"] in ("Esperando retiro", "Esperando depósito"):
+                expected = "vacio" if s["mode"] != "devolucion" else s["tool"]
+                if self.evidence(expected):
+                    self._apply("cerrar", {"code": s["owner"]}, source="camara")
+                return
+            if s["operation"] == "Cerrando":
+                self._apply("puerta_cerrada", {})
+                return
         if s["operation"] != "Verificando":
             return
-        expected = "vacio" if s["mode"] == "prestamo" else "martillo"
-        if not s["door_closed"] or not s["hardware_connected"] or s["presence"] != (expected == "martillo"):
+        expected = "vacio" if s["mode"] == "prestamo" else s["tool"]
+        if not s["door_closed"] or not s["hardware_connected"] or s["presence"] != (expected == s["tool"]):
             self._incident("Los sensores contradicen la comprobación final.")
         elif self.evidence(expected, since=self.verify_since):
             if s["mode"] == "prestamo":
                 self.db.execute("INSERT INTO loans(user_code,tool,borrowed_at,simulated_hardware) VALUES (?,?,?,?)",
-                                (s["owner"], "martillo", utc(), int(self.hardware.simulated)))
+                                (s["owner"], s["tool"], utc(), int(self.hardware.simulated)))
                 event = "retiro_verificado"
             elif s["mode"] == "devolucion":
-                updated = self.db.execute("UPDATE loans SET returned_at=? WHERE tool='martillo' AND returned_at IS NULL AND user_code=?", (utc(), s["owner"]))
+                updated = self.db.execute("UPDATE loans SET returned_at=? WHERE tool=? AND returned_at IS NULL AND user_code=?", (utc(), s["tool"], s["owner"]))
                 if updated.rowcount != 1:
                     self._incident("No se encontró un único préstamo activo. Requiere revisión.")
                     return
@@ -343,15 +389,17 @@ class Engine:
             camera["age_ms"] = None if self.camera["timestamp"] is None else round((self.clock() - self.camera["timestamp"]) * 1000)
             stable = next((label for label in CLASSES if self.evidence(label)), None)
             camera["stable_label"] = stable
+            camera["last_scene_label"] = self.last_scene_label
             s = deepcopy(self.state)
             led = "rojo_intermitente" if s["operation"] == "Incidencia" else (
                 "verde" if s["operation"] not in ("Inactiva", "Completada") else
                 "rojo" if s["inventory"] != "Disponible" else "apagado")
             last = {}
             for machine in DEFINITIONS:
-                row = self.db.execute("SELECT * FROM events WHERE machine=? AND accepted=1 ORDER BY seq DESC LIMIT 1", (machine,)).fetchone()
+                row = self.db.execute("SELECT * FROM events WHERE machine=? AND tool=? AND accepted=1 ORDER BY seq DESC LIMIT 1", (machine, s["tool"])).fetchone()
                 last[machine] = dict(row) if row else None
-            return {"state": s, "camera": camera, "tool": {"id": "martillo", "name": "Martillo", "compartment": "01"},
+            tools = [{"id": key, "name": name, "inventory": s["inventories"][key], "compartment": "01"} for key, name in TOOLS.items()]
+            return {"state": s, "camera": camera, "tools": tools, "tool": next(item for item in tools if item["id"] == s["tool"]),
                     "simulated_hardware": self.hardware.simulated, "led": led, "definitions": DEFINITIONS,
                     "events": events, "cursor": cursor, "has_more": cursor < revision, "revision": revision,
                     "last_transitions": last, "active_loan": dict(active) if active else None,
