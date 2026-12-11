@@ -73,7 +73,8 @@ def test_monitor_has_no_controls_or_token(app):
     assert "data-action=" not in html
     assert app.extensions["control_token"] not in html
     assert 'id="graph-inventario"' in html and 'id="graph-operacion"' in html
-    assert "Puerta y sensores simulados" in html
+    assert html.count('class="automaton"') == 2
+    assert '<nav' not in html and 'id="history-body"' not in html
 
 
 def test_control_uses_camera_configuration_and_current_session(tmp_path, config):

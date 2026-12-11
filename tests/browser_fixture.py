@@ -21,16 +21,23 @@ if __name__ == "__main__":
         assert Path(folder).resolve().is_relative_to((ROOT / "artifacts").resolve())
         app = create_app({"port": 8101}, root=folder, start_worker=True)
         engine = app.extensions["engine"]
+        label = "martillo"
+
+        def change_object():
+            global label
+            for command in sys.stdin:
+                value = command.strip()
+                if value in ("martillo", "destornillador", "alicate", "vacio", "otros"):
+                    label = value
 
         def controlled_observations():
             frame_id = 0
             while True:
-                with engine.lock:
-                    label = "martillo" if engine.state["presence"] else "vacio"
                 frame_id += 1
                 engine.observe(label, .97, frame_id, time.monotonic())
                 time.sleep(.1)
 
+        threading.Thread(target=change_object, daemon=True).start()
         threading.Thread(target=controlled_observations, daemon=True).start()
         print("UI_FIXTURE_READY", flush=True)
         serve(app, host="127.0.0.1", port=8101, threads=6)

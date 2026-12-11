@@ -243,3 +243,55 @@ def test_formal_recognizer_and_complete_transition_definition():
                 else:
                     with pytest.raises(ValueError):
                         transition(machine, state, symbol)
+
+
+@pytest.mark.parametrize("first,second", [("destornillador", "alicate"), ("martillo", "destornillador")])
+def test_guided_loans_remain_independent(rig, first, second):
+    for tool, code in [(first, "1001"), (second, "1002")]:
+        rig.ok("seleccionar", tool=tool)
+        rig.stable(tool)
+        rig.ok("solicitar", code=code, tool=tool, guided=True)
+        rig.engine.tick()
+        assert not rig.act("seleccionar", tool=second)["ok"]
+        rig.stable("vacio", count=24)
+        assert rig.engine.state["inventory"] == "Prestada"
+        rig.ok("finalizar", code=code)
+
+    assert rig.engine.snapshot()["loan_count"] == 2
+    assert not rig.act("devolver", code="1001", tool=second, guided=True)["ok"]
+    rig.ok("seleccionar", tool=first)
+    assert not rig.act("devolver", tool=second, guided=True)["ok"]
+    rig.ok("devolver", tool=first, guided=True)
+    rig.stable(second, count=24)
+    assert rig.engine.state["operation"] == "Esperando depósito"
+    rig.stable(first, count=24)
+    rig.ok("finalizar")
+    rig.ok("aprobar", code="ADMIN", tool=first, guided=True)
+    items = {item["id"]: item["inventory"] for item in rig.engine.snapshot()["tools"]}
+    assert items[first] == "Disponible" and items[second] == "Prestada"
+    rig.ok("seleccionar", tool=second)
+    assert rig.engine.snapshot()["active_loan"]["user_code"] == "1002"
+    assert rig.engine.snapshot()["last_transitions"]["inventario"]["current"] == "Prestada"
+
+
+def test_old_inventory_and_loans_survive_catalog_migration(tmp_path, config, clock):
+    import json
+    import sqlite3
+
+    path = tmp_path / "legacy.sqlite"
+    with sqlite3.connect(path) as db:
+        db.execute("CREATE TABLE state(id INTEGER PRIMARY KEY, value TEXT)")
+        db.execute("INSERT INTO state VALUES(1,?)", (json.dumps({
+            "inventory": "Prestada", "operation": "Inactiva", "mode": None, "owner": None,
+            "door_closed": True, "presence": False, "hardware_connected": True, "message": "",
+        }),))
+        db.execute("CREATE TABLE loans(id INTEGER PRIMARY KEY, user_code TEXT, tool TEXT, borrowed_at TEXT, returned_at TEXT, simulated_hardware INTEGER)")
+        db.execute("INSERT INTO loans VALUES (1,'1001','martillo','ayer',NULL,1)")
+    for _ in range(2):
+        engine = Engine(path, config, clock=clock)
+        try:
+            snap = engine.snapshot()
+            assert snap["tool"]["id"] == "martillo" and snap["active_loan"]["id"] == 1
+            assert [item["inventory"] for item in snap["tools"]] == ["Prestada", "Disponible", "Disponible"]
+        finally:
+            engine.close()
