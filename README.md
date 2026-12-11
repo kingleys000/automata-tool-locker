@@ -4,7 +4,7 @@
 
 Documentación académica: [avances 3, 4 y 5 y material de sustentación](docs/avances/README.md).
 
-Prototipo académico local: **un martillo, dos autómatas, puerta y sensores simulados, cámara real**. El computador controla las operaciones y la tablet observa los diagramas. El reconocimiento necesita imágenes de tus herramientas y un modelo entrenado; no se incluye un modelo ficticio ni se autorizan préstamos sin evidencia visual.
+El prototipo gestiona **martillo, destornillador y alicate** con inventario y préstamos independientes. El computador muestra la caja 3D y la cámara real. La tablet sigue los dos autómatas de la herramienta seleccionada. Una zona de cámara atiende una operación a la vez. El reconocimiento requiere imágenes de tus herramientas y un modelo entrenado.
 
 Revisión del 18 de octubre de 2026: [estado actual, correcciones y pendientes para continuar](docs/ESTADO.md).
 

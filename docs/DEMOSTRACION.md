@@ -1,37 +1,34 @@
 # Guion de operación y exposición
 
-Requisito previo: cámara real activa y modelo propio cargado. La tablet debe mostrar `/monitor`; el operador usa `/control` en `127.0.0.1`. Cada sensor se confirma manualmente en este prototipo.
+Para explorar los estados, abre `/monitor` y pulsa **Ver ejemplo**. Usa **Siguiente** y **Anterior** para recorrer el préstamo y la devolución de la herramienta. El ejemplo se ejecuta en tu navegador. Pulsa **Ver en vivo** para volver al estado actual del sistema.
 
-En la tablet horizontal pulsa **Ampliar diagramas** para mostrar los dos autómatas completos. **Vista completa** vuelve al resumen e historial. Las horas se muestran en America/Bogota.
+Para realizar el ciclo real, activa la cámara y carga el modelo propio. Abre `/monitor` en la tablet y `/control` en el computador. La puerta virtual se mueve automáticamente y la presencia se actualiza con la lectura estable de la cámara. Coloca una sola herramienta en la zona observada.
+
+En la tablet, el monitor abre directamente los dos autómatas en 3D. En horizontal aparecen lado a lado y en vertical, uno encima del otro. El nodo elevado indica el estado actual y la flecha ámbar marca la última transición. Puedes arrastrar cada diagrama para girarlo y tocar una flecha para leer el evento que representa.
 
 ## Préstamo correcto
 
-1. Coloca el martillo en la zona de la cámara. Activa **Sensor de presencia**; deja **Sensor conectado** activo. La puerta virtual empieza cerrada.
-2. Espera reconocimiento estable de martillo. Introduce `1001` y pulsa **Solicitar martillo**.
-3. Señala en la tablet: inventario Disponible → Reservada; operación Inactiva → Abriendo; LED verde.
-4. Pulsa **Confirmar puerta abierta**. Señala Esperando retiro.
-5. Retira el martillo de la imagen y desactiva el sensor de presencia. Espera reconocimiento estable de Vacío.
-6. Pulsa **Cerrar y verificar**, después **Confirmar puerta cerrada**.
-7. Mantén la zona vacía dos segundos más. Señala Verificando → Completada e inventario Reservada → Prestada. Se crea un solo préstamo y el LED pasa a rojo.
-8. Pulsa **Finalizar operación** para volver a Inactiva.
+1. Escribe el código `1001`. Selecciona **Martillo** en el inventario y coloca el martillo frente a la cámara. En **Cámara y sensores**, comprueba que el sensor esté conectado.
+2. Espera la lectura estable de **Martillo** y pulsa **Solicitar martillo**. La puerta se abre y la tablet muestra **Reservada**.
+3. Retira el martillo de la mesa. Cuando se reconoce **Vacío**, el martillo desaparece de la caja 3D y la puerta se cierra.
+4. Mantén la zona vacía durante la verificación posterior al cierre. La tarjeta del martillo pasa a **Prestada**. Pulsa **Finalizar operación**.
+5. Selecciona el destornillador o el alicate para mostrar que cada herramienta conserva su propio estado.
 
 ## Devolución correcta
 
-1. Conserva el código del responsable `1001`. Con caja virtual vacía y cerrada, pulsa **Iniciar devolución**.
-2. Confirma la puerta abierta. Coloca el martillo en la zona y activa el sensor de presencia.
-3. Espera reconocimiento estable. Pulsa **Cerrar y verificar** y confirma el cierre.
-4. Mantén el martillo visible durante la comprobación posterior al cierre. El inventario pasa a En revisión y se cierra el préstamo.
-5. Pulsa **Finalizar operación**. Cambia el código a `ADMIN`, abre la revisión del encargado y pulsa **Aprobar** para devolver la herramienta a Disponible.
+1. Con el código del responsable, selecciona el martillo prestado. Con la zona vacía y la puerta cerrada, pulsa **Devolver martillo**.
+2. Cuando la puerta se abra, coloca el martillo en la mesa. La cámara debe reconocer la herramienta seleccionada.
+3. Mantenla visible durante el cierre y la segunda comprobación. Se cierra el préstamo y la tarjeta muestra **En revisión**.
+4. Pulsa **Finalizar operación**. Escribe `ADMIN`, abre **Revisión del encargado** y pulsa **Aprobar** para devolverla a **Disponible**.
 
 ## Casos para explicar el autómata
 
-- **Cancelar:** después de solicitar y abrir, deja el martillo dentro, conserva presencia y pulsa Cancelar reserva; confirma cierre. No se crea préstamo.
-- **Herramienta incorrecta:** durante devolución coloca el alicate; el botón de cierre envía una acción que el motor rechaza y el préstamo sigue abierto. Corrige el objeto y continúa.
-- **Retirar antes de terminar:** coloca el martillo, solicita y confirma cierre, pero retíralo antes de que estabilice la comprobación final. No debe pasar a En revisión.
-- **Sensor contradictorio:** durante verificación desactiva presencia; se produce Incidencia aunque la cámara vea el martillo.
-- **Desconexión:** detén cámara o desactiva Sensor conectado durante una operación. Reconecta, revisa valores y pulsa Reintentar. Si la puerta estaba cerrada, confirma nuevamente apertura.
-- **Daño:** después de devolver y finalizar, usa ADMIN → Registrar daño. Luego Registrar reparación devuelve a En revisión, no directamente a Disponible.
-- **Tablet desconectada:** desactiva su Wi-Fi unos segundos. Debe mostrar información desactualizada; al reconectar recuperará estado y eventos sin repetirlos.
+- **Cancelar la reserva.** Con la puerta abierta y la herramienta aún visible, pulsa **Cancelar reserva**. La caja verifica su contenido y libera la reserva.
+- **Herramienta incorrecta.** Durante la devolución del martillo, coloca el alicate. El sistema sigue esperando el martillo y conserva el préstamo.
+- **Cambio durante la verificación.** Retira la herramienta devuelta antes de la segunda comprobación. El sistema conserva el préstamo y señala la incidencia.
+- **Desconexión.** Detén la cámara o desactiva **Sensor conectado** durante una operación. Restablece la señal y pulsa **Reintentar**.
+- **Daño.** Tras una devolución, el encargado puede registrar un daño. La herramienta pasa a **Fuera de servicio**. Registrar la reparación la devuelve a **En revisión**.
+- **Tablet desconectada.** Al perder la red, la tablet indica que los datos están desactualizados. Al reconectarla recupera el estado y los eventos.
 
 ## Mensaje académico
 

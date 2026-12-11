@@ -1,0 +1,46 @@
+{
+  "items": [
+    {
+      "type": "file",
+      "ctime": 1794220512420,
+      "path": "INICIO.md",
+      "title": "Inicio académico"
+    },
+    {
+      "type": "file",
+      "ctime": 1794220512420,
+      "path": "docs/obsidian/MAPA_ACADEMICO.canvas",
+      "title": "Mapa de los cinco avances"
+    },
+    {
+      "type": "file",
+      "ctime": 1794220512420,
+      "path": "docs/obsidian/AVANCE1_FORMULACION.md",
+      "title": "Avance 1 · Formulación"
+    },
+    {
+      "type": "file",
+      "ctime": 1794220512420,
+      "path": "docs/obsidian/AVANCE2_FUNDAMENTACION.md",
+      "title": "Avance 2 · Fundamentación"
+    },
+    {
+      "type": "file",
+      "ctime": 1794220512420,
+      "path": "docs/obsidian/AVANCE3_METODOLOGIA.md",
+      "title": "Avance 3 · Metodología"
+    },
+    {
+      "type": "file",
+      "ctime": 1794220512420,
+      "path": "docs/obsidian/AVANCE4_ANALISIS.md",
+      "title": "Avance 4 · Análisis"
+    },
+    {
+      "type": "file",
+      "ctime": 1794220512420,
+      "path": "docs/obsidian/AVANCE5_DISENO.md",
+      "title": "Avance 5 · Diseño"
+    }
+  ]
+}

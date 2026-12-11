@@ -1,0 +1,22 @@
+{
+	"nodes":[
+		{"id":"contexto","type":"text","x":0,"y":-240,"width":1160,"height":170,"text":"# Cinco avances académicos\nProblema → Fundamentos → Método → Análisis → Diseño\n\nAbre una tarjeta para leer la nota completa. Los modelos y beneficios se presentan como propuestas; los datos pendientes se indican expresamente."},
+		{"id":"avance1","type":"file","file":"docs/obsidian/AVANCE1_FORMULACION.md","x":0,"y":0,"width":420,"height":440,"color":"1"},
+		{"id":"avance2","type":"file","file":"docs/obsidian/AVANCE2_FUNDAMENTACION.md","x":460,"y":0,"width":420,"height":440,"color":"2"},
+		{"id":"avance3","type":"file","file":"docs/obsidian/AVANCE3_METODOLOGIA.md","x":920,"y":0,"width":420,"height":440,"color":"3"},
+		{"id":"avance4","type":"file","file":"docs/obsidian/AVANCE4_ANALISIS.md","x":1380,"y":0,"width":420,"height":440,"color":"4"},
+		{"id":"avance5","type":"file","file":"docs/obsidian/AVANCE5_DISENO.md","x":1840,"y":0,"width":420,"height":440,"color":"5"},
+		{"id":"matriz","type":"file","file":"docs/obsidian/MATRIZ_ACADEMICA.md","x":460,"y":620,"width":420,"height":340},
+		{"id":"sustentacion","type":"file","file":"docs/obsidian/SUSTENTACION.md","x":920,"y":620,"width":420,"height":340},
+		{"id":"fuentes","type":"file","file":"docs/obsidian/FUENTES.md","x":1380,"y":620,"width":420,"height":340}
+	],
+	"edges":[
+		{"id":"paso1","fromNode":"avance1","fromSide":"right","toNode":"avance2","toSide":"left","label":"sustenta"},
+		{"id":"paso2","fromNode":"avance2","fromSide":"right","toNode":"avance3","toSide":"left","label":"orienta"},
+		{"id":"paso3","fromNode":"avance3","fromSide":"right","toNode":"avance4","toSide":"left","label":"organiza"},
+		{"id":"paso4","fromNode":"avance4","fromSide":"right","toNode":"avance5","toSide":"left","label":"especifica"},
+		{"id":"avance4matriz","fromNode":"avance4","fromSide":"bottom","toNode":"matriz","toSide":"top"},
+		{"id":"avance3sustentacion","fromNode":"avance3","fromSide":"bottom","toNode":"sustentacion","toSide":"top"},
+		{"id":"avance2fuentes","fromNode":"avance2","fromSide":"bottom","toNode":"fuentes","toSide":"top"}
+	]
+}

@@ -1,0 +1,202 @@
+{
+  "main": {
+    "id": "f1e74bcdabf1eb6b",
+    "type": "split",
+    "children": [
+      {
+        "id": "dbf74997012fde2b",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "3b0adf339f408187",
+            "type": "leaf",
+            "state": {
+              "type": "empty",
+              "state": {},
+              "icon": "lucide-file",
+              "title": "Nueva pestaña"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "95f2333e6a84232b",
+    "type": "split",
+    "children": [
+      {
+        "id": "5527f0596f76d03b",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "1db09a239bae87e1",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Explorador de archivos"
+            }
+          },
+          {
+            "id": "a1744b3353998d7a",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Buscar"
+            }
+          },
+          {
+            "id": "8553e8603aba96de",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-bookmark",
+              "title": "Marcadores"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "b4b0b946f82716d6",
+    "type": "split",
+    "children": [
+      {
+        "id": "31998d47c9edaf41",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "bb2bc101c534c299",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "docs/obsidian/AVANCE1_FORMULACION.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Enlaces entrantes"
+            }
+          },
+          {
+            "id": "f02f0fc0e2bba4db",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "docs/obsidian/AVANCE1_FORMULACION.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Enlaces salientes"
+            }
+          },
+          {
+            "id": "66fcb9f83e064e95",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Etiquetas"
+            }
+          },
+          {
+            "id": "8583538293129333",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "Todas las propiedades"
+            }
+          },
+          {
+            "id": "8bdd8e8f0a4dbf03",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "docs/obsidian/AVANCE1_FORMULACION.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Esquema"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Abrir selector rápido": false,
+      "graph:Abrir vista gráfica": false,
+      "canvas:Crear nuevo lienzo": false,
+      "daily-notes:Abrir la nota de hoy": false,
+      "templates:Insertar plantilla": false,
+      "command-palette:Abrir paleta de comandos": false,
+      "bases:Crear nueva base": false
+    }
+  },
+  "active": "1db09a239bae87e1",
+  "lastOpenFiles": [
+    "INICIO.md",
+    "docs/obsidian/MAPA_ACADEMICO.canvas",
+    "docs/obsidian/README.md",
+    "docs/AVANCE4_ANALISIS.md",
+    "docs/obsidian/AVANCE3_METODOLOGIA.md",
+    "docs/AVANCE3_METODOLOGIA.md",
+    "docs/APUNTES_SUSTENTACION.md",
+    "docs/APUNTES_PRESENTACION_UNIVERSITARIA.md",
+    "docs/obsidian/AVANCE2_FUNDAMENTACION.md",
+    "docs/RECONOCIMIENTO.md",
+    "docs/DEMOSTRACION.md",
+    "README.md"
+  ]
+}

@@ -1,0 +1,446 @@
+{
+  "state": {
+    "inventory": "Disponible",
+    "operation": "Inactiva",
+    "mode": null,
+    "object": "martillo",
+    "door_closed": true,
+    "sensor_connected": true,
+    "loan_active": false,
+    "loan_count": 1,
+    "returned_count": 1,
+    "message": "Demostración terminada. Puedes reiniciar o explorar manualmente."
+  },
+  "revision": 24,
+  "events": [
+    {
+      "seq": 2,
+      "event": "reinicio",
+      "message": "El martillo está disponible. Inicia un préstamo o una demostración.",
+      "machine": null,
+      "previous": null,
+      "current": null,
+      "accepted": true
+    },
+    {
+      "seq": 3,
+      "event": "demostracion",
+      "message": "Comienza la demostración: Daño y reparación.",
+      "machine": null,
+      "previous": null,
+      "current": null,
+      "accepted": true
+    },
+    {
+      "seq": 4,
+      "event": "solicitud_verificada",
+      "message": "Solicitud aceptada: el martillo queda reservado.",
+      "machine": "inventario",
+      "previous": "Disponible",
+      "current": "Reservada",
+      "accepted": true
+    },
+    {
+      "seq": 5,
+      "event": "iniciar",
+      "message": "Orden de apertura enviada a la puerta virtual.",
+      "machine": "operacion",
+      "previous": "Inactiva",
+      "current": "Abriendo",
+      "accepted": true
+    },
+    {
+      "seq": 6,
+      "event": "abrir_retiro",
+      "message": "La puerta está abierta. Puedes interactuar con la herramienta.",
+      "machine": "operacion",
+      "previous": "Abriendo",
+      "current": "Esperando retiro",
+      "accepted": true
+    },
+    {
+      "seq": 7,
+      "event": "retirar",
+      "message": "Objeto retirado del compartimiento.",
+      "machine": null,
+      "previous": null,
+      "current": null,
+      "accepted": true
+    },
+    {
+      "seq": 8,
+      "event": "solicitar_cierre",
+      "message": "Cierre en curso. Falta la confirmación de la puerta.",
+      "machine": "operacion",
+      "previous": "Esperando retiro",
+      "current": "Cerrando",
+      "accepted": true
+    },
+    {
+      "seq": 9,
+      "event": "cierre_confirmado",
+      "message": "Puerta cerrada. Se comprueba el contenido virtual.",
+      "machine": "operacion",
+      "previous": "Cerrando",
+      "current": "Verificando",
+      "accepted": true
+    },
+    {
+      "seq": 10,
+      "event": "retiro_verificado",
+      "message": "Contenido virtual correcto: se actualiza el inventario.",
+      "machine": "inventario",
+      "previous": "Reservada",
+      "current": "Prestada",
+      "accepted": true
+    },
+    {
+      "seq": 11,
+      "event": "verificacion_correcta",
+      "message": "Verificación simulada completa. Finaliza la operación.",
+      "machine": "operacion",
+      "previous": "Verificando",
+      "current": "Completada",
+      "accepted": true
+    },
+    {
+      "seq": 12,
+      "event": "finalizar",
+      "message": "Operación terminada. El inventario conserva su estado.",
+      "machine": "operacion",
+      "previous": "Completada",
+      "current": "Inactiva",
+      "accepted": true
+    },
+    {
+      "seq": 13,
+      "event": "iniciar",
+      "message": "Orden de apertura enviada a la puerta virtual.",
+      "machine": "operacion",
+      "previous": "Inactiva",
+      "current": "Abriendo",
+      "accepted": true
+    },
+    {
+      "seq": 14,
+      "event": "abrir_deposito",
+      "message": "La puerta está abierta. Puedes interactuar con la herramienta.",
+      "machine": "operacion",
+      "previous": "Abriendo",
+      "current": "Esperando depósito",
+      "accepted": true
+    },
+    {
+      "seq": 15,
+      "event": "depositar",
+      "message": "Objeto depositado: martillo.",
+      "machine": null,
+      "previous": null,
+      "current": null,
+      "accepted": true
+    },
+    {
+      "seq": 16,
+      "event": "solicitar_cierre",
+      "message": "Cierre en curso. Falta la confirmación de la puerta.",
+      "machine": "operacion",
+      "previous": "Esperando depósito",
+      "current": "Cerrando",
+      "accepted": true
+    },
+    {
+      "seq": 17,
+      "event": "cierre_confirmado",
+      "message": "Puerta cerrada. Se comprueba el contenido virtual.",
+      "machine": "operacion",
+      "previous": "Cerrando",
+      "current": "Verificando",
+      "accepted": true
+    },
+    {
+      "seq": 18,
+      "event": "devolucion_verificada",
+      "message": "Contenido virtual correcto: se actualiza el inventario.",
+      "machine": "inventario",
+      "previous": "Prestada",
+      "current": "En revisión",
+      "accepted": true
+    },
+    {
+      "seq": 19,
+      "event": "verificacion_correcta",
+      "message": "Verificación simulada completa. Finaliza la operación.",
+      "machine": "operacion",
+      "previous": "Verificando",
+      "current": "Completada",
+      "accepted": true
+    },
+    {
+      "seq": 20,
+      "event": "finalizar",
+      "message": "Operación terminada. El inventario conserva su estado.",
+      "machine": "operacion",
+      "previous": "Completada",
+      "current": "Inactiva",
+      "accepted": true
+    },
+    {
+      "seq": 21,
+      "event": "dano",
+      "message": "Daño registrado: herramienta fuera de servicio.",
+      "machine": "inventario",
+      "previous": "En revisión",
+      "current": "Fuera de servicio",
+      "accepted": true
+    },
+    {
+      "seq": 22,
+      "event": "reparacion",
+      "message": "Reparación registrada: requiere otra revisión.",
+      "machine": "inventario",
+      "previous": "Fuera de servicio",
+      "current": "En revisión",
+      "accepted": true
+    },
+    {
+      "seq": 23,
+      "event": "aprobacion",
+      "message": "Martillo aprobado y disponible nuevamente.",
+      "machine": "inventario",
+      "previous": "En revisión",
+      "current": "Disponible",
+      "accepted": true
+    },
+    {
+      "seq": 24,
+      "event": "demostracion_completa",
+      "message": "Demostración terminada. Puedes reiniciar o explorar manualmente.",
+      "machine": null,
+      "previous": null,
+      "current": null,
+      "accepted": true
+    }
+  ],
+  "last_transitions": {
+    "inventario": {
+      "seq": 23,
+      "event": "aprobacion",
+      "message": "Martillo aprobado y disponible nuevamente.",
+      "machine": "inventario",
+      "previous": "En revisión",
+      "current": "Disponible",
+      "accepted": true
+    },
+    "operacion": {
+      "seq": 20,
+      "event": "finalizar",
+      "message": "Operación terminada. El inventario conserva su estado.",
+      "machine": "operacion",
+      "previous": "Completada",
+      "current": "Inactiva",
+      "accepted": true
+    }
+  },
+  "definitions": {
+    "inventario": {
+      "id": "inventario",
+      "title": "Ciclo de la herramienta",
+      "initial": "Disponible",
+      "states": [
+        "Disponible",
+        "Reservada",
+        "Prestada",
+        "En revisión",
+        "Fuera de servicio"
+      ],
+      "transitions": [
+        {
+          "from": "Disponible",
+          "event": "solicitud_verificada",
+          "label": "Solicitud verificada",
+          "to": "Reservada"
+        },
+        {
+          "from": "Reservada",
+          "event": "retiro_verificado",
+          "label": "Retiro y cierre verificados",
+          "to": "Prestada"
+        },
+        {
+          "from": "Reservada",
+          "event": "cancelacion_verificada",
+          "label": "Cancelación verificada",
+          "to": "Disponible"
+        },
+        {
+          "from": "Prestada",
+          "event": "devolucion_verificada",
+          "label": "Devolución verificada",
+          "to": "En revisión"
+        },
+        {
+          "from": "En revisión",
+          "event": "aprobacion",
+          "label": "Aprobación",
+          "to": "Disponible"
+        },
+        {
+          "from": "En revisión",
+          "event": "dano",
+          "label": "Daño registrado",
+          "to": "Fuera de servicio"
+        },
+        {
+          "from": "Fuera de servicio",
+          "event": "reparacion",
+          "label": "Reparación terminada",
+          "to": "En revisión"
+        }
+      ]
+    },
+    "operacion": {
+      "id": "operacion",
+      "title": "Control de la operación",
+      "initial": "Inactiva",
+      "states": [
+        "Inactiva",
+        "Abriendo",
+        "Esperando retiro",
+        "Esperando depósito",
+        "Cerrando",
+        "Verificando",
+        "Completada",
+        "Incidencia"
+      ],
+      "transitions": [
+        {
+          "from": "Inactiva",
+          "event": "iniciar",
+          "label": "Iniciar operación",
+          "to": "Abriendo"
+        },
+        {
+          "from": "Abriendo",
+          "event": "abrir_retiro",
+          "label": "Puerta abierta · préstamo",
+          "to": "Esperando retiro"
+        },
+        {
+          "from": "Abriendo",
+          "event": "abrir_deposito",
+          "label": "Puerta abierta · devolución",
+          "to": "Esperando depósito"
+        },
+        {
+          "from": "Esperando retiro",
+          "event": "solicitar_cierre",
+          "label": "Cerrar / cancelar",
+          "to": "Cerrando"
+        },
+        {
+          "from": "Esperando depósito",
+          "event": "solicitar_cierre",
+          "label": "Cerrar y verificar",
+          "to": "Cerrando"
+        },
+        {
+          "from": "Cerrando",
+          "event": "cierre_confirmado",
+          "label": "Sensor de cierre",
+          "to": "Verificando"
+        },
+        {
+          "from": "Verificando",
+          "event": "verificacion_correcta",
+          "label": "Nueva evidencia válida",
+          "to": "Completada"
+        },
+        {
+          "from": "Completada",
+          "event": "finalizar",
+          "label": "Finalizar",
+          "to": "Inactiva"
+        },
+        {
+          "from": "Abriendo",
+          "event": "fallo",
+          "label": "Fallo / reinicio",
+          "to": "Incidencia"
+        },
+        {
+          "from": "Esperando retiro",
+          "event": "fallo",
+          "label": "Fallo / reinicio",
+          "to": "Incidencia"
+        },
+        {
+          "from": "Esperando depósito",
+          "event": "fallo",
+          "label": "Fallo / reinicio",
+          "to": "Incidencia"
+        },
+        {
+          "from": "Cerrando",
+          "event": "fallo",
+          "label": "Fallo / reinicio",
+          "to": "Incidencia"
+        },
+        {
+          "from": "Verificando",
+          "event": "fallo",
+          "label": "Fallo / reinicio",
+          "to": "Incidencia"
+        },
+        {
+          "from": "Incidencia",
+          "event": "reabrir",
+          "label": "Reintentar · puerta cerrada",
+          "to": "Abriendo"
+        },
+        {
+          "from": "Incidencia",
+          "event": "recuperar_retiro",
+          "label": "Recuperar · puerta abierta",
+          "to": "Esperando retiro"
+        },
+        {
+          "from": "Incidencia",
+          "event": "recuperar_deposito",
+          "label": "Recuperar · puerta abierta",
+          "to": "Esperando depósito"
+        }
+      ]
+    }
+  },
+  "scenarios": {
+    "ciclo": {
+      "name": "Ciclo completo",
+      "description": "Reserva, retiro, devolución y aprobación."
+    },
+    "incorrecta": {
+      "name": "Objeto incorrecto",
+      "description": "Una devolución rechazada y su corrección."
+    },
+    "fallo": {
+      "name": "Fallo y recuperación",
+      "description": "Desconexión del sensor durante la verificación."
+    },
+    "dano": {
+      "name": "Daño y reparación",
+      "description": "Revisión, fuera de servicio y nueva aprobación."
+    },
+    "cancelacion": {
+      "name": "Cancelar reserva",
+      "description": "La herramienta permanece dentro; no se crea préstamo."
+    }
+  },
+  "demo": {
+    "scenario": "dano",
+    "status": "finished",
+    "index": 17,
+    "total": 17
+  },
+  "speed": 1.8,
+  "next_action": "solicitar",
+  "next_label": "Solicitar martillo"
+}

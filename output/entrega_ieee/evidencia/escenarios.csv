@@ -1,0 +1,6 @@
+﻿escenario,eventos,rechazos,prestamos,devoluciones,inventario_final,operacion_final
+ciclo,21,0,1,1,Disponible,Inactiva
+incorrecta,23,1,1,1,Disponible,Inactiva
+fallo,28,0,1,1,Disponible,Inactiva
+dano,23,0,1,1,Disponible,Inactiva
+cancelacion,11,0,0,0,Disponible,Inactiva
